@@ -78,20 +78,6 @@ bash products/core/kyverno/tests/test-policies.sh
 These tests render the Helm chart and evaluate sample resources locally; they
 do not change the live cluster.
 
-## Grafana MCP
-
-The credential bootstrap generates Copilot CLI configuration for the read-only
-Grafana MCP server. The devcontainer exposes it at
-`~/.copilot/mcp-config.json`, so Copilot discovers the server automatically:
-
-```shell
-copilot mcp get grafana
-```
-
-The API key is unique to the configured devcontainer user. Removing that user
-from `auth.clients` in `products/ai/grafana-mcp-server/values.yaml` revokes its
-Grafana MCP access after Argo CD syncs the change.
-
 ## GitHub Copilot CLI
 
 The devcontainer includes the GitHub Copilot CLI. Start it with:
@@ -106,15 +92,10 @@ baked into the image or mounted from the host. For non-interactive use, set
 `GH_TOKEN` or `GITHUB_TOKEN` to a fine-grained token with the **Copilot
 Requests** permission.
 
-After the credential bootstrap has run, verify that Copilot can see Grafana:
-
-```shell
-copilot mcp get grafana
-```
-
-The bootstrap writes the generated read-only Grafana API key to
-`~/.config/homelab-devcontainer/mcp-config.json`, which the container exposes
-as `~/.copilot/mcp-config.json`.
+If you previously used the Grafana MCP integration, rebuild the devcontainer to
+remove its automatic Copilot configuration link. The old
+`~/.config/homelab-devcontainer/mcp-config.json` remains on the host and can be
+removed if it is no longer needed.
 
 ## Credential bootstrap
 
@@ -123,28 +104,28 @@ requires administrator `kubectl` and `talosctl` configuration because it reads
 the cluster credentials and creates the read-only files mounted into the
 container.
 
-After Argo CD has synced the `devcontainer-users` and `grafana-mcp-server`
-apps, run this from a trusted host shell:
+After Argo CD has synced the `devcontainer-users` app, run this from a trusted
+host shell:
 
 ```shell
 TALOSCONFIG=~/.talos/config ./.devcontainer/bootstrap-readonly-credentials.sh mba-floris-devcontainer
 ```
 
 Replace `mba-floris-devcontainer` with the user configured for your
-devcontainer. The script writes `kubeconfig`, `talosconfig`, and
-`mcp-config.json` to `~/.config/homelab-devcontainer`. Re-run it after rotating
-the Kubernetes or Grafana credentials, then restart the devcontainer so the
-updated read-only files are mounted.
+devcontainer. The script writes `kubeconfig` and `talosconfig` to
+`~/.config/homelab-devcontainer`. Re-run it after rotating the Kubernetes
+credentials, then restart the devcontainer so the updated read-only files are
+mounted.
 
-The Argo CD apps create the `homelab-devcontainer` namespace, a Kubernetes
+The Argo CD app creates the `homelab-devcontainer` namespace and a Kubernetes
 service account for each `users` entry in
-`products/ai/devcontainer-users/values.yaml`. Every configured user is bound to
-the built-in `view` role and the same selected cluster-scoped read permissions.
-The Grafana MCP chart creates a matching API key for each `auth.clients` entry
-in `products/ai/grafana-mcp-server/values.yaml`. The script also creates a Talos
-client certificate with the `os:reader` role and writes the credential files.
+`products/development/devcontainer-users/values.yaml`. Every configured user is
+bound to the built-in `view` role and the same selected cluster-scoped read
+permissions.
+The script also creates a Talos client certificate with the `os:reader` role
+and writes the credential files.
 
-To revoke all access permanently, remove the user from both product values
-files and allow Argo CD to reconcile the changes. Deleting the Kubernetes token
+To revoke Kubernetes access permanently, remove the user from the product values
+file and allow Argo CD to reconcile the changes. Deleting the Kubernetes token
 Secret directly only rotates that token because Argo CD recreates the Secret;
 rerun the bootstrap script to use replacement credentials.
