@@ -1,10 +1,10 @@
 apiVersion: v2
 name: argo-cd
-version: 1.0.332
+version: 1.0.333
 
 dependencies:
   - name: argo-cd
-    version: 10.20.0
+    version: 10.20.2
     repository: https://argoproj.github.io/argo-helm
   - name: gatus-monitor
     repository: file://../../../templates/gatus-monitor
