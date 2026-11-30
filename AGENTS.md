@@ -96,18 +96,13 @@ Useful CLIs:
 
 The devcontainer installs all of these CLIs.
 
-## MCP Servers Available To Copilot
+## MCP Server Available To Copilot
 
-These MCP servers are deployed in-cluster and intended for Copilot agent usage:
+This MCP server is deployed in-cluster and intended for Copilot agent usage:
 
 - Argo CD MCP server
   - Route: `https://argocd.mcp.feddema.dev`
   - Mode: read-only (`MCP_READ_ONLY=true`)
-- Grafana MCP server
-  - Route: `https://grafana.mcp.feddema.dev`
-  - Mode: write actions disabled (`--disable-write`)
-
-Both servers are enabled in `chart/values.yaml` under `products.ai`.
 
 ## External Dependencies
 

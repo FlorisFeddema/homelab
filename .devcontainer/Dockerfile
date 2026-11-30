@@ -30,8 +30,7 @@ RUN apt-get update \
     && apt-get install --yes --no-install-recommends ca-certificates curl jq \
     && rm -rf /var/lib/apt/lists/*
 
-RUN install -d --owner=vscode --group=vscode /home/vscode/.copilot \
-    && ln -s /home/vscode/.config/homelab-devcontainer/mcp-config.json /home/vscode/.copilot/mcp-config.json
+RUN install -d --owner=vscode --group=vscode /home/vscode/.copilot
 
 RUN install_script="$(mktemp)" \
     && curl --fail --location --silent --show-error \
