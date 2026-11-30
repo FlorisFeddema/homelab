@@ -18,6 +18,11 @@ data:
   timeout.reconciliation: "180s"
   cluster.inClusterEnabled: "true"
 
+  # Kyverno policy set-revisionhistorylimit-zero mutates this field on workloads
+  resource.customizations.ignoreDifferences.all: |
+    jsonPointers:
+    - /spec/revisionHistoryLimit
+
   resource.customizations.ignoreDifferences.admissionregistration.k8s.io_ValidatingWebhookConfiguration: |
     jqPathExpressions:
     - '.webhooks[]?.clientConfig.caBundle'
