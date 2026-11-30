@@ -1,0 +1,17 @@
+# Modified to add optional animal-ml sidecar support.
+apiVersion: v2
+name: immich
+version: 12.5.2+animals.1
+kubeVersion: ">=1.19.0-0"
+
+home: https://immich.app
+sources:
+- https://github.com/k8s-at-our-homes/helm-charts/tree/main/charts/immich
+- https://github.com/immich-app/immich
+
+dependencies:
+- name: redis-ha
+  version: 4.39.0
+  repository: https://dandydeveloper.github.io/charts
+  condition: redis.enabled
+  alias: redis

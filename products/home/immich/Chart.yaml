@@ -1,11 +1,11 @@
 apiVersion: v2
 name: immich
-version: 1.0.151
+version: 1.0.152
 
 dependencies:
   - name: immich
-    version: 12.5.2
-    repository:  oci://ghcr.io/k8s-at-our-homes/helm-charts
+    version: 12.5.2+animals.1
+    repository: file://charts/immich
   - name: gatus-monitor
     repository: file://../../../templates/gatus-monitor
     version: 1.0.0

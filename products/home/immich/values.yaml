@@ -73,6 +73,14 @@ immich:
 #    modelPreload:
 #      objectRecognition: 'immich-app/ViT-L-16-SigLIP-384__webli'
 #      faceRecognition: 'immich-app/buffalo_l'
+    animals:
+      enabled: true
+      resources:
+        requests:
+          cpu: 100m
+          memory: 512Mi
+        limits:
+          memory: 1536Mi
     resources:
       requests:
         cpu: 400m

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ template "common.fullname" . }}
+  labels:
+    {{- include "immich.api.objectLabels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 2283
+      targetPort: http
+  selector:
+    {{- include "immich.api.selectorLabels" . | nindent 4 }}

@@ -1,0 +1,45 @@
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ .Values.database.clusterName }}
+  {{- if .Values.database.annotations }}
+  annotations:
+{{ toYaml .Values.database.annotations | nindent 4 }}
+  {{- end }}
+  labels:
+    {{- include "immich.database.objectLabels" . | nindent 4 }}
+spec:
+  instances: {{ .Values.database.replicas }}
+  imageName: {{ .Values.database.image.registry }}/{{ .Values.database.image.repository }}:{{ .Values.database.image.tag }}
+
+  postgresql:
+    shared_preload_libraries:
+      - 'vchord.so'
+
+  logLevel: {{ .Values.database.logLevel }}
+
+  storage:
+    size: {{ .Values.database.size }}
+    {{- if hasKey .Values.database "storageClass" }}
+    storageClass: {{ .Values.database.storageClass | quote }}
+    {{- end }}
+  {{- if .Values.database.backups.enabled }}
+  plugins:
+  - name: barman-cloud.cloudnative-pg.io
+    isWALArchiver: true
+    parameters:
+      barmanObjectName: {{ .Values.database.clusterName }}-backup-store
+  {{- end }}
+
+  {{- if .Values.database.topologySpreadConstraints }}
+  topologySpreadConstraints:
+  {{- range .Values.database.topologySpreadConstraints }}
+  - maxSkew: 1
+    topologyKey: {{ .topologyKey }}
+    whenUnsatisfiable: {{ .whenUnsatisfiable }}
+    labelSelector:
+      matchLabels:
+        "cnpg.io/cluster": {{ $.Values.database.clusterName }}
+        "cnpg.io/podRole": instance
+  {{- end }}
+  {{- end }}

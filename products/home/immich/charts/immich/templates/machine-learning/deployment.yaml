@@ -1,0 +1,97 @@
+{{- /* Modified to add optional animal-ml sidecar support. */ -}}
+{{- if .Values.machineLearning.animals.enabled -}}
+{{- $upstreamPort := int .Values.machineLearning.animals.upstreamPort -}}
+{{- if or (lt $upstreamPort 1) (gt $upstreamPort 65535) (eq $upstreamPort 3003) -}}
+{{- fail "machineLearning.animals.upstreamPort must be between 1 and 65535 and cannot be 3003" -}}
+{{- end -}}
+{{- end }}
+kind: Deployment
+apiVersion: apps/v1
+metadata:
+  name: {{ template "common.fullname" . }}-machine-learning
+  labels:
+    {{- include "immich.worker.objectLabels" . | nindent 4 }}
+spec:
+  revisionHistoryLimit: 0
+  replicas: {{ .Values.machineLearning.replicas }}
+  selector:
+    matchLabels:
+      {{- include "immich.worker.selectorLabels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+        {{- include "immich.worker.podLabels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: server
+          image: "{{ .Values.machineLearning.image.registry }}/{{ .Values.machineLearning.image.repository }}:{{ .Values.machineLearning.image.tag }}"
+          imagePullPolicy: {{ .Values.machineLearning.image.pullPolicy }}
+          env:
+            - name: IMMICH_PORT
+              value: {{ if .Values.machineLearning.animals.enabled }}{{ .Values.machineLearning.animals.upstreamPort | toString | quote }}{{ else }}'3003'{{ end }}
+            - name: TZ
+              value: {{ .Values.timezone }}
+            {{- with .Values.machineLearning.modelPreload.objectRecognition }}
+            # Keeps image recognition and search model in memory for faster response times
+            - name: MACHINE_LEARNING_PRELOAD__CLIP
+              value: {{ . }}
+            {{- end }}
+            {{- with .Values.machineLearning.modelPreload.faceRecognition }}
+            # Keeps face recognition model in memory for faster response times
+            - name: MACHINE_LEARNING_PRELOAD__FACIAL_RECOGNITION
+              value: {{ . }}
+            {{- end }}
+            {{ if .Values.machineLearning.replicas | int | gt 1 }}
+            # If multiple replicas, disable http keepalive for proper loadbalancing
+            - name: MACHINE_LEARNING_HTTP_KEEPALIVE_TIMEOUT_S
+              value: 0
+            {{- end }}
+          livenessProbe:
+            httpGet:
+              port: {{ ternary "ml" "http" .Values.machineLearning.animals.enabled }}
+              path: /ping
+          readinessProbe:
+            httpGet:
+              port: {{ ternary "ml" "http" .Values.machineLearning.animals.enabled }}
+              path: /ping
+          volumeMounts:
+            - name: cache
+              mountPath: /cache
+          ports:
+            - name: {{ ternary "ml" "http" .Values.machineLearning.animals.enabled }}
+              containerPort: {{ ternary .Values.machineLearning.animals.upstreamPort 3003 .Values.machineLearning.animals.enabled }}
+          resources: {{ toYaml .Values.machineLearning.resources | nindent 12 }}
+        {{- if .Values.machineLearning.animals.enabled }}
+        - name: animal-ml
+          image: "{{ .Values.machineLearning.animals.image.registry }}/{{ .Values.machineLearning.animals.image.repository }}:{{ .Values.machineLearning.animals.image.tag }}"
+          imagePullPolicy: {{ .Values.machineLearning.animals.image.pullPolicy }}
+          env:
+            - name: UPSTREAM_ML_URL
+              value: http://127.0.0.1:{{ .Values.machineLearning.animals.upstreamPort }}
+            {{- with .Values.machineLearning.animals.extraEnv }}
+            {{- toYaml . | nindent 12 }}
+            {{- end }}
+          ports:
+            - name: http
+              containerPort: 3003
+          startupProbe:
+            httpGet:
+              port: http
+              path: /
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
+          livenessProbe:
+            httpGet:
+              port: http
+              path: /
+          readinessProbe:
+            httpGet:
+              port: http
+              path: /ping
+            timeoutSeconds: 2
+          resources: {{ toYaml .Values.machineLearning.animals.resources | nindent 12 }}
+        {{- end }}
+      volumes:
+        - name: cache
+          emptyDir: {}
