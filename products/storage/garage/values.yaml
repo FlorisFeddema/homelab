@@ -18,18 +18,15 @@ storage:
 
 s3:
   region: garage
-  bucket: coworker-backup
+  bucket: backups
 
 route:
-  hostname: backup.feddema.dev
+  hostname: garage.feddema.dev
   parentRefs:
     - name: envoy-gateway-public
       namespace: envoy-gateway
       sectionName: web-https
-    - name: envoy-gateway-private
-      namespace: envoy-gateway
-      sectionName: web-https
-  timeout: 5m
+  timeout: 15m
 
 resources:
   requests:
@@ -40,17 +37,7 @@ resources:
 
 gatus-monitor:
   appName: garage
-  extraEndpoints:
-    - name: garage-s3
-      group: http-external
-      url: https://s3.feddema.dev
-      interval: 3m
-      conditions:
-        - '[STATUS] == 403'
-      client:
-        dns-resolver: udp://1.1.1.1:53
-      alerts:
-        - type: telegram
-          send-on-resolved: true
-          failure-threshold: 6
-          success-threshold: 1
+  publicEndpoints:
+    - name: garage
+  privateEndpoints:
+    - name: garage

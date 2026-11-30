@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: garage
+  labels:
+    {{- include "garage.labels" . | nindent 4 }}
+spec:
+  ports:
+    - name: s3
+      port: 3900
+      targetPort: s3
+  selector:
+    {{- include "garage.selectorLabels" . | nindent 4 }}

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: garage-metadata
+  labels:
+    {{- include "garage.labels" . | nindent 4 }}
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: {{ .Values.storage.metadata.storageClass }}
+  resources:
+    requests:
+      storage: {{ .Values.storage.metadata.size }}
