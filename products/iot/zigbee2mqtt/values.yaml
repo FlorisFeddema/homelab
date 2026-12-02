@@ -83,15 +83,16 @@ config:
       user: '!secret.yaml mqtt_user'
       password: '!secret.yaml mqtt_password'
     serial:
-      port: /dev/ttyACM0
-      adapter: ember
-      rtscts: false
+      port: tcp://192.168.3.248:7638
+      baudrate: 115200
+      adapter: zstack
     frontend:
       enabled: true
       port: 8080
       package: zigbee2mqtt-windfront
       url: https://zigbee.feddema.dev
     advanced:
+      transmit_power: 20
       network_key: '!secret.yaml advanced_network_key'
       pan_id: 23016
       ext_pan_id: [195, 192, 116, 85, 33, 65, 21, 93]
