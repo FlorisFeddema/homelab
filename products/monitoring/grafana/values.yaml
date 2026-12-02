@@ -86,6 +86,8 @@ grafana:
       enable_gzip: true
       domain: "https://grafana.feddema.dev"
       root_url: "https://grafana.feddema.dev"
+    plugins:
+      preinstall_auto_update: true
 
   serviceMonitor:
     enabled: true
