@@ -5,12 +5,6 @@ homekit:
   port: 21064
   filter:
     include_entities:
-      - switch.bedroom_switch_1
-      - switch.diningroom_switch_1
-      - switch.livingroom_switch_1
-      - switch.office_switch_1
-      - switch.tv_smartplug
-      - switch.desklamp_office
     exclude_entities:
       - sensor.hacs
     exclude_entity_globs:
