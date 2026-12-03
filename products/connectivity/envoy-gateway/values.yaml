@@ -28,6 +28,7 @@ defaultTlsCertificate:
   domains:
     - "feddema.dev"
     - "*.feddema.dev"
+    - "s3.garage.feddema.dev"
     - "*.s3.garage.feddema.dev"
 
 httpRedirect:
