@@ -36,3 +36,10 @@ spec:
             capabilities:
               drop: ["ALL"]
             readOnlyRootFilesystem: true
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ .Values.garage.garage.existingRpcSecret }}
+  namespace: {{ .Release.Namespace }}
+type: Opaque
