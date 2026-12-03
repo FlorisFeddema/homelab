@@ -6,14 +6,18 @@ metadata:
     app.kubernetes.io/name: garage
 spec:
   capacity:
-    storage: {{ .Values.storage.data.capacity }}
+    storage: {{ .Values.garage.persistence.data.size }}
   accessModes:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Retain
   storageClassName: garage-local
+  claimRef:
+    namespace: {{ .Release.Namespace }}
+    name: data-garage-0
   volumeMode: Filesystem
   local:
-    path: {{ .Values.storage.data.path }}
+    path: {{ .Values.storage.data.device }}
+    fsType: {{ .Values.storage.data.fsType }}
   nodeAffinity:
     required:
       nodeSelectorTerms:
@@ -21,4 +25,4 @@ spec:
             - key: kubernetes.io/hostname
               operator: In
               values:
-                - {{ .Values.nodeName }}
+                - {{ index .Values.garage.nodeSelector "kubernetes.io/hostname" }}

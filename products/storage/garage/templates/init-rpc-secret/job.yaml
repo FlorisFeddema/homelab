@@ -1,0 +1,38 @@
+# Generates the Garage RPC secret once; the upstream chart's lookup-based generation is not stable under Argo CD.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: garage-init-rpc-secret
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    argocd.argoproj.io/sync-wave: "-3"
+spec:
+  activeDeadlineSeconds: 120
+  backoffLimit: 3
+  template:
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: garage-init-rpc-secret
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: rpc-secret-init
+          image: "{{ .Values.secretInit.image.repository }}:{{ .Values.secretInit.image.tag }}"
+          imagePullPolicy: IfNotPresent
+          command:
+            - sh
+            - -c
+            - |
+              kubectl get secret {{ .Values.garage.garage.existingRpcSecret }} -n {{ .Release.Namespace }} >/dev/null 2>&1 || \
+              kubectl create secret generic {{ .Values.garage.garage.existingRpcSecret }} -n {{ .Release.Namespace }} \
+                --from-literal=rpcSecret="$(head -c 32 /dev/urandom | od -An -tx1 | tr -d ' \n')"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true

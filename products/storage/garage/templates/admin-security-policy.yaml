@@ -1,0 +1,19 @@
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: garage-admin
+  labels:
+    {{- include "garage.labels" . | nindent 4 }}
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: garage-admin
+  oidc:
+    provider:
+      issuer: {{ .Values.webAdmin.oidc.issuer | quote }}
+    clientID: {{ required "webAdmin.oidc.clientID is required; the admin route must not render without OIDC" .Values.webAdmin.oidc.clientID | quote }}
+    clientSecret:
+      name: garage-oidc-secret
+    redirectURL: {{ printf "https://%s/oauth2/callback" .Values.webAdmin.hostname | quote }}
+    logoutPath: /oauth2/logout

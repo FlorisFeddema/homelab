@@ -1,39 +1,145 @@
-image:
-  repository: dxflrs/garage
-  tag: v2.3.0
+garage:
+  fullnameOverride: garage
 
-kubectlImage:
-  repository: alpine/kubectl
-  tag: 1.37.0
+  garage:
+    singleNode: true
+    replicationFactor: "1"
+    dbEngine: sqlite
+    existingRpcSecret: garage-rpc-secret
+    metadataAutoSnapshotInterval: 6h
+    # Chart 0.10.7 creates discovery RBAC for either boolean value; null omits it.
+    noClusterRole: null
+    garageTomlString: |
+      metadata_dir = "/mnt/meta"
+      metadata_snapshots_dir = "/mnt/meta/snapshots"
+      metadata_fsync = true
+      metadata_auto_snapshot_interval = {{ .Values.garage.metadataAutoSnapshotInterval | quote }}
+      data_dir = "/mnt/data"
+      db_engine = {{ .Values.garage.dbEngine | quote }}
+      block_size = {{ .Values.garage.blockSize | quote }}
+      replication_factor = 1
+      consistency_mode = {{ .Values.garage.consistencyMode | quote }}
+      compression_level = {{ .Values.garage.compressionLevel }}
+      rpc_bind_addr = {{ .Values.garage.rpcBindAddr | quote }}
+      rpc_secret = "__RPC_SECRET_REPLACE__"
+      bootstrap_peers = []
 
-nodeName: hortek-0
+      [s3_api]
+      api_bind_addr = {{ .Values.garage.s3.api.bindAddr | quote }}
+      s3_region = {{ .Values.garage.s3.api.region | quote }}
+      root_domain = {{ .Values.garage.s3.api.rootDomain | quote }}
+
+      [s3_web]
+      bind_addr = {{ .Values.garage.s3.web.bindAddr | quote }}
+      root_domain = {{ .Values.garage.s3.web.rootDomain | quote }}
+      index = {{ .Values.garage.s3.web.index | quote }}
+
+      [admin]
+      api_bind_addr = {{ .Values.garage.admin.apiBindAddr | quote }}
+    s3:
+      api:
+        region: garage
+        rootDomain: .s3.garage.feddema.dev
+      web:
+        rootDomain: .garage.feddema.dev
+
+  environment:
+    - name: GARAGE_ADMIN_TOKEN
+      valueFrom:
+        secretKeyRef:
+          name: garage-admin-token
+          key: token
+
+  service:
+    admin:
+      enabled: true
+
+  deployment:
+    replicaCount: 1
+  
+  persistence:
+    data:
+      size: 3T
+      storageClass: garage-local
+    meta:
+      size: 5Gi
+      storageClass: ceph-block-nvme-2
+  
+  nodeSelector:
+    kubernetes.io/hostname: hortek-0
+  
+  podSecurityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  
+  securityContext:
+    allowPrivilegeEscalation: false
+  
+  readinessProbe:
+    httpGet:
+      path: /health
+      port: admin
+    initialDelaySeconds: 5
+    periodSeconds: 10
+  
+  livenessProbe:
+    httpGet:
+      path: /health
+      port: admin
+    initialDelaySeconds: 15
+    periodSeconds: 30
+
+  resources:
+    requests:
+      cpu: 50m
+      memory: 256Mi
+    limits:
+      memory: 1Gi
+  
+  monitoring:
+    metrics:
+      enabled: true
+      serviceMonitor:
+        enabled: true
+
+secretInit:
+  image:
+    repository: alpine/kubectl
+    tag: 1.37.3
 
 storage:
   data:
-    capacity: 3T
-    path: /var/mnt/garage-data
-  metadata:
-    size: 10Gi
-    storageClass: ceph-block-nvme-2
-
-s3:
-  region: garage
-  bucket: backups
+    device: /dev/disk/by-id/wwn-0x5000c5007cf099c8-part1
+    fsType: xfs
 
 route:
-  hostname: garage.feddema.dev
   parentRefs:
     - name: envoy-gateway-public
       namespace: envoy-gateway
       sectionName: web-https
   timeout: 15m
 
-resources:
-  requests:
-    cpu: 50m
-    memory: 256Mi
-  limits:
-    memory: 1Gi
+s3Route:
+  parentRefs:
+    - name: envoy-gateway-public
+      namespace: envoy-gateway
+      sectionName: web-https
+    - name: envoy-gateway-private
+      namespace: envoy-gateway
+      sectionName: web-https
+
+webAdmin:
+  hostname: garage.feddema.dev
+  parentRefs:
+    - name: envoy-gateway-public
+      namespace: envoy-gateway
+      sectionName: web-https
+    - name: envoy-gateway-private
+      namespace: envoy-gateway
+      sectionName: web-https
+  oidc:
+    issuer: https://authentik.feddema.dev/application/o/garage/
+    clientID: "4Hk29ZOcwgGRDiMYCPaL2oefZUWXdiItZfMEFeMx"
 
 gatus-monitor:
   appName: garage
