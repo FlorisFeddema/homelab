@@ -2,10 +2,8 @@ gatus-monitor:
   appName: homeassistant
   publicEndpoints:
     - name: home
-    - name: homeassistant
   privateEndpoints:
     - name: home
-    - name: homeassistant
 
 home-assistant:
   env:
@@ -36,7 +34,6 @@ home-assistant:
     enabled: true
     hostnames:
       - home.feddema.dev
-      - homeassistant.feddema.dev
     parentRefs:
       - name: envoy-gateway-public
         namespace: envoy-gateway

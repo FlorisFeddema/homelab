@@ -80,6 +80,15 @@ immich:
       limits:
         memory: 5Gi
 
+    animals:
+      enabled: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 128Mi
+        limits:
+          memory: 1Gi
+
   server:
     resources:
       requests:
