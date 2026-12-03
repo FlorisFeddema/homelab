@@ -29,19 +29,12 @@ garage:
       s3_region = {{ .Values.garage.s3.api.region | quote }}
       root_domain = {{ .Values.garage.s3.api.rootDomain | quote }}
 
-      [s3_web]
-      bind_addr = {{ .Values.garage.s3.web.bindAddr | quote }}
-      root_domain = {{ .Values.garage.s3.web.rootDomain | quote }}
-      index = {{ .Values.garage.s3.web.index | quote }}
-
       [admin]
       api_bind_addr = {{ .Values.garage.admin.apiBindAddr | quote }}
     s3:
       api:
         region: garage
         rootDomain: .s3.garage.feddema.dev
-      web:
-        rootDomain: .garage.feddema.dev
 
   environment:
     - name: GARAGE_ADMIN_TOKEN
@@ -112,14 +105,8 @@ storage:
     device: /dev/disk/by-id/wwn-0x5000c5007cf099c8-part1
     fsType: xfs
 
-route:
-  parentRefs:
-    - name: envoy-gateway-public
-      namespace: envoy-gateway
-      sectionName: web-https
-  timeout: 15m
-
 s3Route:
+  timeout: 15m
   parentRefs:
     - name: envoy-gateway-public
       namespace: envoy-gateway

@@ -18,4 +18,4 @@ spec:
         - name: garage
           port: 3900
       timeouts:
-        request: {{ .Values.route.timeout | quote }}
+        request: {{ .Values.s3Route.timeout | quote }}
