@@ -158,6 +158,10 @@ products:
       deploy: true
     harbor:
       deploy: true
+      autoSync: true
+    garage:
+      deploy: true
+      autoSync: false
     rookCeph:
       deploy: true
       autoSync: false

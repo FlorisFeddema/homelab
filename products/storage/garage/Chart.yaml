@@ -1,0 +1,14 @@
+apiVersion: v2
+name: garage
+description: Single-node S3 backup storage on the dedicated hortek-0 HDD
+type: application
+version: 1.1.0
+appVersion: "v2.6.0"
+
+dependencies:
+  - name: garage
+    repository: https://garagehq.deuxfleurs.fr/_helm
+    version: 0.10.7
+  - name: gatus-monitor
+    repository: file://../../../templates/gatus-monitor
+    version: 1.0.0
