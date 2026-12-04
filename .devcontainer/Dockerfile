@@ -24,7 +24,7 @@ ARG STERN_VERSION=v1.35.0
 # renovate: datasource=github-releases depName=github/copilot-cli
 ARG COPILOT_VERSION=v1.0.120
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=v2.106.0
+ARG GH_VERSION=v2.106.1
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends ca-certificates curl jq \
