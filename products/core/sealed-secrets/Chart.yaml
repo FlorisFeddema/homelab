@@ -1,13 +1,13 @@
 apiVersion: v2
 name: sealed-secrets
-version: 1.0.39
+version: 1.0.40
 
 dependencies:
   - name: sealed-secrets
     version: 2.22.0
     repository: https://bitnami.github.io/sealed-secrets
   - name: sealed-secrets-web
-    version: 3.3.2
+    version: 3.3.3
     repository: oci://ghcr.io/bakito/helm-charts
   - name: gatus-monitor
     repository: file://../../../templates/gatus-monitor
