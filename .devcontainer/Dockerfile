@@ -10,7 +10,7 @@ ARG ARGOCD_VERSION=v3.6.4
 # renovate: datasource=github-releases depName=siderolabs/talos
 ARG TALOS_VERSION=v1.14.7
 # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=v4.3.2
+ARG HELM_VERSION=v4.3.3
 # renovate: datasource=github-releases depName=bitnami-labs/sealed-secrets
 ARG KUBESEAL_VERSION=v0.41.2
 # renovate: datasource=github-releases depName=kyverno/kyverno
