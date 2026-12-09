@@ -19,7 +19,7 @@ etcdExporter:
   talosctl:
     image:
       repository: ghcr.io/siderolabs/talosctl
-      tag: v1.14.7
+      tag: v1.14.8
 
 route:
   thanos-query:
