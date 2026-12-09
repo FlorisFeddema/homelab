@@ -1,4 +1,4 @@
-FROM golang:1.27.4-bookworm
+FROM golang:1.27.5-bookworm
 
 LABEL org.opencontainers.image.title="argo-workflows/go" \
       org.opencontainers.image.description="Go-based utility image for Argo Workflows tasks" \
