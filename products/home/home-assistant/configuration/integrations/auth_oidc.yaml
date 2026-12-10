@@ -1,7 +1,7 @@
 auth_oidc:
   client_id: "MXNcrJky28KevYQOyDZX3WqWpb6xGQqNv1ZPJof9"
   client_secret: !secret oidc_client_secret
-  discovery_url: "https://authentik.feddema.dev/application/o/home-assistant/.well-known/openid-configuration."
+  discovery_url: "https://authentik.feddema.dev/application/o/home-assistant/.well-known/openid-configuration"
   display_name: "Authentik"
   features:
     default_redirect: true
