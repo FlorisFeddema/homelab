@@ -1,10 +1,10 @@
 apiVersion: v2
 name: tekton
-version: 1.0.3
+version: 1.0.4
 
 dependencies:
   - name: tekton-operator
-    version: 0.82.1
+    version: 0.82.2
     repository: oci://ghcr.io/tektoncd/operator/charts
   - name: gatus-monitor
     version: 1.0.0
