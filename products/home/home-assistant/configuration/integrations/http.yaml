@@ -4,5 +4,5 @@ http:
 
   # List of trusted proxies, consisting of IP addresses or networks,
   # that are allowed to set the X-Forwarded-For header.
-  # trusted_proxies:
-  #   - 10.0.0.0/8
+  trusted_proxies:
+    - 10.244.0.0/16
