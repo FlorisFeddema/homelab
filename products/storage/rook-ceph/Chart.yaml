@@ -1,13 +1,13 @@
 apiVersion: v2
 name: rook-ceph
-version: 1.0.78
+version: 1.0.79
 
 dependencies:
   - name: rook-ceph
     version: v1.21.4
     repository: https://charts.rook.io/release
   - name: rook-ceph-cluster
-    version: v1.21.3
+    version: v1.21.4
     repository: https://charts.rook.io/release
   - name: gatus-monitor
     repository: file://../../../templates/gatus-monitor
