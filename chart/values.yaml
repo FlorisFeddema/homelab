@@ -3,6 +3,8 @@ products:
     argoCd:
       deploy: true
       namespace: argocd
+    debugging:
+      deploy: true
     descheduler:
       deploy: true
     kataContainers:

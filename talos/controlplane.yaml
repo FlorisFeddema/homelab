@@ -39,8 +39,10 @@ apiVersion: v1alpha1
 kind: KubeTalosAPIAccessConfig
 allowedRoles:
   - os:reader
+  - os:operator
   - os:admin
 allowedKubernetesNamespaces:
   - kube-system
+  - debugging
   - tuppr
   - prometheus-etcd-exporter
