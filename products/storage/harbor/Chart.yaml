@@ -1,10 +1,10 @@
 apiVersion: v2
 name: harbor
-version: 1.0.9
+version: 1.0.10
 
 dependencies:
   - name: harbor
-    version: 1.19.5
+    version: 1.20.0
     repository: https://helm.goharbor.io
   - name: redis-ha
     version: 4.39.0
