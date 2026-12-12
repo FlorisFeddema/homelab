@@ -1,7 +1,7 @@
 secretInit:
   image:
     repository: alpine/kubectl
-    tag: 1.37.3
+    tag: 1.37.4
 
 gatus-monitor:
   appName: nextcloud
