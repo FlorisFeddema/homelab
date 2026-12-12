@@ -1,10 +1,10 @@
 apiVersion: v2
 name: adguard
-version: 1.0.88
+version: 1.0.89
 
 dependencies:
   - name: adguard
-    version: 5.0.1
+    version: 5.0.2
     repository:  oci://ghcr.io/k8s-at-our-homes/helm-charts
   - name: gatus-monitor
     repository: file://../../../templates/gatus-monitor
