@@ -9,7 +9,7 @@ cephDashboardSSO:
   kubectl:
     image:
       repository: alpine/kubectl
-      tag: 1.37.3
+      tag: 1.37.4
 
 ceph-csi-drivers:
   namespace: rook-ceph # namespace:operator
