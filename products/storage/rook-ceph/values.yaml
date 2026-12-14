@@ -533,9 +533,9 @@ rook-ceph-cluster:
           resources:
             requests:
               cpu: 30m
-              memory: 512Mi
+              memory: 700Mi
             limits:
-              memory: 1Gi
+              memory: 1400Mi
       storageClass:
         enabled: true
         isDefault: false
