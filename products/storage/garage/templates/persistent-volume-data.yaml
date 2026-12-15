@@ -13,7 +13,7 @@ spec:
   storageClassName: garage-local
   claimRef:
     namespace: {{ .Release.Namespace }}
-    name: data-garage-0
+    name: garage-data
   volumeMode: Filesystem
   local:
     path: {{ .Values.storage.data.device }}

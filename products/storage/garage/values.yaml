@@ -10,11 +10,11 @@ garage:
     # Chart 0.10.7 creates discovery RBAC for either boolean value; null omits it.
     noClusterRole: null
     garageTomlString: |
-      metadata_dir = "/mnt/meta"
-      metadata_snapshots_dir = "/mnt/meta/snapshots"
+      metadata_dir = "/mnt/storage/meta"
+      metadata_snapshots_dir = "/mnt/storage/meta/snapshots"
       metadata_fsync = true
       metadata_auto_snapshot_interval = {{ .Values.garage.metadataAutoSnapshotInterval | quote }}
-      data_dir = "/mnt/data"
+      data_dir = "/mnt/storage/data"
       db_engine = {{ .Values.garage.dbEngine | quote }}
       block_size = {{ .Values.garage.blockSize | quote }}
       replication_factor = 1
@@ -48,19 +48,27 @@ garage:
       enabled: true
 
   deployment:
+    kind: StatefulSet
     replicaCount: 1
   
   persistence:
+    enabled: false
     data:
       size: 3T
       storageClass: garage-local
-    meta:
-      size: 5Gi
-      storageClass: ceph-block-nvme-2
+
+  extraVolumes:
+    - name: storage
+      persistentVolumeClaim:
+        claimName: garage-data
+
+  extraVolumeMounts:
+    - name: storage
+      mountPath: /mnt/storage
   
   nodeSelector:
     kubernetes.io/hostname: hortek-0
-  
+
   podSecurityContext:
     seccompProfile:
       type: RuntimeDefault
