@@ -6,7 +6,7 @@ ARG YQ_VERSION=v4.55.1
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
 ARG KUBECTL_VERSION=v1.37.4
 # renovate: datasource=github-releases depName=argoproj/argo-cd
-ARG ARGOCD_VERSION=v3.6.6
+ARG ARGOCD_VERSION=v3.6.7
 # renovate: datasource=github-releases depName=siderolabs/talos
 ARG TALOS_VERSION=v1.14.8
 # renovate: datasource=github-releases depName=helm/helm
@@ -22,7 +22,7 @@ ARG KUBENS_VERSION=v0.11.0
 # renovate: datasource=github-releases depName=stern/stern
 ARG STERN_VERSION=v1.35.0
 # renovate: datasource=github-releases depName=github/copilot-cli
-ARG COPILOT_VERSION=v1.0.126
+ARG COPILOT_VERSION=v1.0.127
 # renovate: datasource=github-releases depName=cli/cli
 ARG GH_VERSION=v2.107.0
 
