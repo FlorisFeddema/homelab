@@ -1,6 +1,6 @@
 dependencies:
 - name: mealie
   repository: oci://ghcr.io/k8s-at-our-homes/helm-charts
-  version: 2.12.0
-digest: sha256:3ba015963879b70985c1cddf280a369759d4cec9bb3286d6a541429acef3ab90
-generated: "2026-12-11T10:09:08.619582131Z"
+  version: 2.13.0
+digest: sha256:5c98189d2c3678537bc8ceffb091bfcce8859616d71218fc88d9ed2e2918c4d0
+generated: "2026-12-15T07:04:50.075428821Z"
