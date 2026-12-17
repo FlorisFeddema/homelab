@@ -4,7 +4,7 @@ ARG TARGETARCH
 # renovate: datasource=github-releases depName=mikefarah/yq
 ARG YQ_VERSION=v4.55.1
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ARG KUBECTL_VERSION=v1.37.4
+ARG KUBECTL_VERSION=v1.38.0
 # renovate: datasource=github-releases depName=argoproj/argo-cd
 ARG ARGOCD_VERSION=v3.6.7
 # renovate: datasource=github-releases depName=siderolabs/talos
@@ -22,9 +22,9 @@ ARG KUBENS_VERSION=v0.11.0
 # renovate: datasource=github-releases depName=stern/stern
 ARG STERN_VERSION=v1.35.0
 # renovate: datasource=github-releases depName=github/copilot-cli
-ARG COPILOT_VERSION=v1.0.127
+ARG COPILOT_VERSION=v1.0.128
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=v2.107.0
+ARG GH_VERSION=v2.108.0
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends ca-certificates curl jq \
