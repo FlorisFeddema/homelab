@@ -1,10 +1,10 @@
 apiVersion: v2
 name: grafana
-version: 1.0.240
+version: 1.0.241
 
 dependencies:
   - name: grafana
-    version: 15.4.0
+    version: 15.4.1
     repository: https://grafana-community.github.io/helm-charts
   - name: gatus-monitor
     repository: file://../../../templates/gatus-monitor
