@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: sealedsecrets
-  publicEndpoints:
-    - name: sealedsecrets
-  privateEndpoints:
-    - name: sealedsecrets
 
 sealed-secrets:
   createController: true

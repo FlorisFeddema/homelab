@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: authentik
-  publicEndpoints:
-    - name: authentik
-  privateEndpoints:
-    - name: authentik
 
 database:
   clusterName: authentik-postgres

@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: emqx
-  publicEndpoints:
-    - name: emqx
-  privateEndpoints:
-    - name: emqx
 
 route:
   enabled: true

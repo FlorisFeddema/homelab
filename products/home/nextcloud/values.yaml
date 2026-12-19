@@ -5,10 +5,6 @@ secretInit:
 
 gatus-monitor:
   appName: nextcloud
-  # publicEndpoints:
-  #   - name: nextcloud
-  privateEndpoints:
-    - name: nextcloud
 
 database:
   clusterName: nextcloud-postgres

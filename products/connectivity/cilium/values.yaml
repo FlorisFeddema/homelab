@@ -1,8 +1,7 @@
 gatus-monitor:
   appName: cilium
-  publicEndpoints:
-    - name: hubble
-  privateEndpoints:
+  default: false
+  extraEndpoints:
     - name: hubble
 
 route:

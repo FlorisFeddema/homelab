@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: argocd
-  publicEndpoints:
-    - name: argocd
-  privateEndpoints:
-    - name: argocd
 
 argo-cd:
   nameOverride: argocd

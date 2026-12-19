@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: dawarich
-  publicEndpoints:
-    - name: dawarich
-  privateEndpoints:
-    - name: dawarich
 
 dawarich:
   redis:

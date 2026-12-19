@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: tekton
-  publicEndpoints:
-    - name: tekton
-  privateEndpoints:
-    - name: tekton
 
 route:
   enabled: true

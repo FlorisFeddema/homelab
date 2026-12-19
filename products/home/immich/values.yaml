@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: immich
-  publicEndpoints:
-    - name: immich
-  privateEndpoints:
-    - name: immich
 
 immich:
   redis:

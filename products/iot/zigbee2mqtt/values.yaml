@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: zigbee
-  publicEndpoints:
-    - name: zigbee
-  privateEndpoints:
-    - name: zigbee
 
 image:
   registry: docker.io

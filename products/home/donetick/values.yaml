@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: donetick
-  publicEndpoints:
-    - name: donetick
-  privateEndpoints:
-    - name: donetick
 
 name: Donetick
 

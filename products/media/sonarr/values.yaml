@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: sonarr
-  publicEndpoints:
-    - name: sonarr
-  privateEndpoints:
-    - name: sonarr
 
 podSecurityContext:
   fsGroup: 5000

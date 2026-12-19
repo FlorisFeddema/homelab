@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: seerr
-  publicEndpoints:
-    - name: seerr
-  privateEndpoints:
-    - name: seerr
 
 podSecurityContext:
   fsGroup: 1000

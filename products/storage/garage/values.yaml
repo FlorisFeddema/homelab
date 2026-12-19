@@ -138,7 +138,3 @@ webAdmin:
 
 gatus-monitor:
   appName: garage
-  publicEndpoints:
-    - name: garage
-  privateEndpoints:
-    - name: garage

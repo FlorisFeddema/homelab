@@ -1,8 +1,7 @@
 gatus-monitor:
   appName: homeassistant
-  publicEndpoints:
-    - name: home
-  privateEndpoints:
+  default: false
+  extraEndpoints:
     - name: home
 
 home-assistant:

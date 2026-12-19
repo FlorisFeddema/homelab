@@ -1,12 +1,6 @@
 gatus-monitor:
   appName: prometheus
-  publicEndpoints:
-    - name: prometheus
-    - name: alertmanager
-    - name: thanos-query
-    - name: thanos-bucket
-  privateEndpoints:
-    - name: prometheus
+  extraEndpoints:
     - name: alertmanager
     - name: thanos-query
     - name: thanos-bucket

@@ -1,11 +1,8 @@
 gatus-monitor:
   appName: adguard
-  publicEndpoints:
-    - name: adguard
-  privateEndpoints:
-    - name: adguard
   extraEndpoints:
     - name: adguard-dns
+      useDefaults: false
       url: 192.168.102.20
       interval: 15s
       group: dns
@@ -20,6 +17,7 @@ gatus-monitor:
           failure-threshold: 4
           success-threshold: 1
     - name: cloudflare-dns
+      useDefaults: false
       url: 1.1.1.1
       interval: 15s
       group: dns
@@ -34,6 +32,7 @@ gatus-monitor:
           failure-threshold: 3
           success-threshold: 1
     - name: quad9-dns
+      useDefaults: false
       url: 9.9.9.9
       interval: 15s
       group: dns
