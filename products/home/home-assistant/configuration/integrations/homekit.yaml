@@ -4,7 +4,7 @@ homekit:
   advertise_ip: !env_var POD_IP
   port: 21064
   filter:
-    include_entities:
+    include_entities: []
     exclude_entities:
       - sensor.hacs
     exclude_entity_globs:
