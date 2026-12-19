@@ -1,8 +1,8 @@
 apiVersion: v2
 name: loki
-version: 1.0.291
+version: 1.0.292
 
 dependencies:
   - name: loki
-    version: 22.4.0
+    version: 22.4.1
     repository: https://grafana-community.github.io/helm-charts
