@@ -4,13 +4,7 @@ homekit:
   advertise_ip: !env_var POD_IP
   port: 21064
   filter:
-    include_entities:
-      - switch.bedroom_switch_1
-      - switch.diningroom_switch_1
-      - switch.livingroom_switch_1
-      - switch.office_switch_1
-      - switch.tv_smartplug
-      - switch.desklamp_office
+    include_entities: []
     exclude_entities:
       - sensor.hacs
     exclude_entity_globs:
