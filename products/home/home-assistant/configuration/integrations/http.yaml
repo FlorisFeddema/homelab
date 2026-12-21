@@ -1,8 +1,0 @@
-
-http:
-  use_x_forwarded_for: true
-
-  # List of trusted proxies, consisting of IP addresses or networks,
-  # that are allowed to set the X-Forwarded-For header.
-  trusted_proxies:
-    - 10.244.0.0/16
