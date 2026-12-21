@@ -289,6 +289,7 @@ rook-ceph-cluster:
         bdev_enable_discard: 'false'
       mgr:
         log_max_recent: "100" # quote
+        mgr/crash/retain_interval: '43200'
         mgr/dashboard/standby_behaviour: 'error'
         mgr/dashboard/FEATURE_TOGGLE_NFS: 'false'
         mgr/dashboard/FEATURE_TOGGLE_ISCSI: 'false'
@@ -339,7 +340,7 @@ rook-ceph-cluster:
                 app: rook-ceph-mgr
 
     crashCollector:
-      daysToRetain: 7
+      daysToRetain: 0 # Use the Ceph manager retention interval for sub-day cleanup.
     logCollector:
       maxLogSize: 100M
 
