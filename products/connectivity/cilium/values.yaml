@@ -22,6 +22,11 @@ cilium:
   ipv4NativeRoutingCIDR: 10.244.0.0/16
   autoDirectNodeRoutes: true
 
+  encryption:
+    enabled: true
+    type: wireguard
+    nodeEncryption: false
+
   k8sServiceHost: localhost
   k8sServicePort: 7445
   kubeProxyReplacement: true
