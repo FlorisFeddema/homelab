@@ -1,4 +1,4 @@
-apiVersion: apps.emqx.io/v2beta1
+apiVersion: apps.emqx.io/v3beta1
 kind: EMQX
 metadata:
   name: {{ template "common.fullname" . }}
@@ -15,52 +15,42 @@ spec:
       replicas: {{ .Values.cluster.replicant.replicas }}
 
   config:
-    mode: Merge
-    data: |
-      listeners.tcp.default {
-        enable = true
-      }
-      listeners.ws.default {
-        enable = false
-      }
-      listeners.ssl.default {
-        ssl_options {
-          certfile = "/mounted/cert/tls.crt"
-          keyfile = "/mounted/cert/tls.key"
-        }
-      }
-      listeners.wss.default {
-        ssl_options {
-          certfile = "/mounted/cert/tls.crt"
-          keyfile = "/mounted/cert/tls.key"
-        }
-        websocket {
-          mqtt_path = "/"
-        }
-      }
-
-      authentication = [{
-        mechanism = "password_based"
-        backend = "built_in_database"
-        password_hash_algorithm = {
-          salt_rounds = 10
-          name = "bcrypt"
-        }
-      }]
-      authorization {
-        no_match = "deny"
-        deny_action = "disconnect"
-
-        sources = [{
-          type = "built_in_database"
-        }]
-      }
+    roots:
+      listeners:
+        tcp:
+          default:
+            enable: true
+        ws:
+          default:
+            enable: false
+        ssl:
+          default:
+            ssl_options:
+              certfile: /mounted/cert/tls.crt
+              keyfile: /mounted/cert/tls.key
+        wss:
+          default:
+            ssl_options:
+              certfile: /mounted/cert/tls.crt
+              keyfile: /mounted/cert/tls.key
+            websocket:
+              mqtt_path: /
+      authentication:
+        - mechanism: password_based
+          backend: built_in_database
+          password_hash_algorithm:
+            salt_rounds: 10
+            name: bcrypt
+      authorization:
+        no_match: deny
+        deny_action: disconnect
+        sources:
+          - type: built_in_database
 
   coreTemplate:
     spec:
       replicas: {{ .Values.cluster.replicas }}
-      minAvailable: {{ .Values.cluster.pdb.minAvailable }}
-      volumeClaimTemplates:
+      persistentVolumeClaimSpec:
         accessModes:
           - {{ .Values.cluster.persistence.accessMode }}
         resources:
