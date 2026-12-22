@@ -22,10 +22,6 @@ hostname: tasuq-0
 auto: off
 ---
 apiVersion: v1alpha1
-kind: KernelModuleConfig
-name: msr
----
-apiVersion: v1alpha1
 kind: Layer2VIPConfig
 name: 192.168.4.9
 link: enp1s0

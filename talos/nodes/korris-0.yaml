@@ -33,7 +33,3 @@ name: enp1s0
 apiVersion: v1alpha1
 kind: LinkConfig
 name: enp1s0
----
-apiVersion: v1alpha1
-kind: KernelModuleConfig
-name: msr

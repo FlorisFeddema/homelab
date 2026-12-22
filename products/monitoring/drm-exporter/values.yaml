@@ -3,7 +3,12 @@ drm-exporter:
     kubernetes.io/arch: amd64
 
   hostAccess:
-    devCpu: /dev/cpu
+    devCpu: ""
+
+  securityContext:
+    capabilities:
+      add:
+        - PERFMON
 
   dra:
     enabled: true
