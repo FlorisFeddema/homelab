@@ -64,6 +64,9 @@ products:
   monitoring:
     fluentBit:
       deploy: true
+    drmExporter:
+      deploy: true
+      serverSideApply: true
     prometheus:
       deploy: true
       ignoreDifferences:

@@ -1,0 +1,8 @@
+apiVersion: v2
+name: drm-exporter
+version: 1.0.0
+
+dependencies:
+  - name: drm-exporter
+    version: 0.3.7
+    repository: oci://ghcr.io/home-operations/charts
