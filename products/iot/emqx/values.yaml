@@ -34,7 +34,7 @@ emqx-operator:
       cpu: 20m
       memory: 100Mi
 cluster:
-  enabled: false
+  enabled: true
   replicas: 1
 
   replicant:
