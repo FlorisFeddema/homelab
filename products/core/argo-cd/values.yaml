@@ -24,6 +24,7 @@ argo-cd:
 
     params:
       server.insecure: true
+      server.content.security.policy: "default-src 'self'; base-uri 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; object-src 'none'"
       hydrator.enabled: "true"
       controller.sync.timeout.seconds: "900"
 

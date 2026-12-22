@@ -42,6 +42,12 @@ apexRedirect:
     path: /FlorisFeddema
   statusCode: 301
 
+securityTxt:
+  enabled: true
+  target:
+    hostname: raw.githubusercontent.com
+    path: /FlorisFeddema/homelab/main/security.txt
+
 waf:
   enabled: true
   dynamicModule:
