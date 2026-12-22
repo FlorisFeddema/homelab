@@ -66,6 +66,14 @@ products:
       deploy: true
     prometheus:
       deploy: true
+      ignoreDifferences:
+        - group: ""
+          kind: Secret
+          name: etcd-client-cert
+          namespace: prometheus
+          jsonPointers:
+            - /data
+            - /metadata/annotations
     loki:
       deploy: true
     gatus:
@@ -95,6 +103,14 @@ products:
       deploy: true
     donetick:
       deploy: true
+      ignoreDifferences:
+        - group: ""
+          kind: Secret
+          name: donetick-jwt
+          namespace: donetick
+          jsonPointers:
+            - /data
+            - /metadata/annotations
   iot:
     emqx:
       deploy: true
@@ -164,6 +180,14 @@ products:
     garage:
       deploy: true
       autoSync: false
+      ignoreDifferences:
+        - group: ""
+          kind: Secret
+          name: garage-rpc-secret
+          namespace: garage
+          jsonPointers:
+            - /data
+            - /metadata/annotations
     rookCeph:
       deploy: true
       autoSync: false
