@@ -50,6 +50,8 @@ sealed-secrets:
 
     dashboards:
       create: true
+      annotations:
+        com.grafana/dashboard-folder: "Security"
 
 route:
   publicKey:

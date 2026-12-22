@@ -82,6 +82,7 @@ cilium:
         enabled: true
         annotations:
           argocd.argoproj.io/sync-options: ServerSideApply=true
+          com.grafana/dashboard-folder: "Connectivity"
     tls:
       auto:
         method: cronJob
@@ -137,6 +138,7 @@ cilium:
     enabled: true
     annotations:
       argocd.argoproj.io/sync-options: ServerSideApply=true
+      com.grafana/dashboard-folder: "Connectivity"
 
   operator:
     nodeSelector:
@@ -151,6 +153,7 @@ cilium:
       enabled: true
       annotations:
         argocd.argoproj.io/sync-options: ServerSideApply=true
+        com.grafana/dashboard-folder: "Connectivity"
     resources:
       requests:
         cpu: 100m

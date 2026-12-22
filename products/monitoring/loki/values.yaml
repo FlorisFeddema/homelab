@@ -202,6 +202,8 @@ loki:
   monitoring:
     dashboards:
       enabled: true
+      annotations:
+        com.grafana/dashboard-folder: "Observability"
     rules:
       enabled: false
     serviceMonitor:

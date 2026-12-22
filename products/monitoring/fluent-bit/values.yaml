@@ -23,6 +23,8 @@ fluent-bit:
 
   dashboards:
     enabled: true
+    annotations:
+      com.grafana/dashboard-folder: "Observability"
 
   env:
     - name: NODE_NAME

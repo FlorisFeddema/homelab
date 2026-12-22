@@ -191,6 +191,13 @@ kube-prometheus-stack:
     forceDeployDashboards: true
     defaultDashboardsTimezone: Europe/Amsterdam
     defaultDashboardsEditable: false
+    sidecar:
+      dashboards:
+        annotations:
+          com.grafana/dashboard-folder: "Observability"
+        folderAnnotation: com.grafana/dashboard-folder
+        provider:
+          foldersFromFilesStructure: true
 
   kubeEtcd:
     service:
