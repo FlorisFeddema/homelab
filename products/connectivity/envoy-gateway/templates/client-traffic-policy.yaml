@@ -32,7 +32,7 @@ spec:
     lateResponseHeaders:
       addIfAbsent:
         - name: "content-security-policy"
-          value: "default-src 'self'; base-uri 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self'; object-src 'none'"
+          value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://authentik.feddema.dev; base-uri 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self' https://authentik.feddema.dev; object-src 'none'"
         - name: "x-frame-options"
           value: "SAMEORIGIN"
         - name: "referrer-policy"
