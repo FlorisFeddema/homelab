@@ -20,6 +20,12 @@ route:
     - path:
         type: PathPrefix
         value: /
+  filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        set:
+          - name: content-security-policy
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' https://authentik.feddema.dev; base-uri 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self' https://authentik.feddema.dev; object-src 'none'"
 
 emqx-operator:
   development: false
