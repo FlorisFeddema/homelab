@@ -52,7 +52,7 @@ cluster:
 
   image:
     repository: emqx/emqx
-    tag: 6.3.3
+    tag: 6.3.4
 
   listener:
     service:
