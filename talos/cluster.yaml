@@ -9,7 +9,6 @@ machine:
 
   features:
     diskQuotaSupport: true
-
 ---
 apiVersion: v1alpha1
 kind: KubeClusterConfig
@@ -56,3 +55,8 @@ hostDNS:
 apiVersion: v1alpha1
 kind: SecurityProfileConfig
 workloadIsolation: true
+---
+apiVersion: v1alpha1
+kind: KmsgLogConfig
+name: remote-log
+url: tcp://192.168.4.42:12346/
