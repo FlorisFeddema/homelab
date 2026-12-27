@@ -1,8 +1,8 @@
 apiVersion: v2
 name: tuppr
-version: 1.0.16
+version: 1.0.17
 
 dependencies:
   - name: tuppr
-    version: 0.5.16
+    version: 0.5.18
     repository: oci://ghcr.io/home-operations/charts
