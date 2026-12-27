@@ -65,8 +65,8 @@ products:
       deploy: true
   monitoring:
     fluentBit:
-      deploy: false
-      autoSync: false
+      # Keep the existing collector until Alloy is synced and the Talos cutover is verified.
+      deploy: true
     alloy:
       deploy: true
       autoSync: false

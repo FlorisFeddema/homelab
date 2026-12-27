@@ -31,12 +31,13 @@ spec:
             summary: Alloy is repeatedly retrying Loki writes
             description: Alloy retried Loki writes {{ `{{ $value }}` }} times in the last 15 minutes.
         - alert: TalosKernelErrors
-          expr: sum(max_over_time(loki_process_custom_talos_kernel_error_total{namespace="alloy"}[10m])) > 0
+          # The counter exists only after an error and expires after 10 minutes of inactivity.
+          expr: max(loki_process_custom_talos_kernel_error_total{namespace="alloy"}) > 0
           labels:
             severity: warning
           annotations:
             summary: Talos reported kernel errors
-            description: Talos emitted {{ `{{ $value }}` }} kernel messages at error severity or higher.
+            description: Alloy received a Talos kernel message at error severity or higher in the last 10 minutes.
         - alert: KubernetesAuditExportErrors
           expr: sum(increase(apiserver_audit_error_total[10m])) > 0
           labels:
@@ -45,10 +46,10 @@ spec:
             summary: Kubernetes API audit events failed to export
             description: The API server failed to export {{ `{{ $value }}` }} audit events.
         - alert: KubernetesWarningEvents
-          expr: sum(max_over_time(loki_process_custom_kubernetes_warning_event_total{namespace="alloy"}[15m])) > 10
+          expr: sum(increase(loki_process_custom_kubernetes_warning_event_total{cluster="homelab"}[15m])) > 10
           for: 10m
           labels:
             severity: warning
           annotations:
             summary: Kubernetes Warning events are elevated
-            description: Kubernetes emitted {{ `{{ $value }}` }} Warning events in the last 15 minutes.
+            description: Alloy observed an estimated increase of {{ `{{ $value }}` }} Kubernetes Warning events in the last 15 minutes.
