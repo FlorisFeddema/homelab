@@ -1,15 +1,15 @@
+# Follow products/monitoring/alloy/README.md before switching the Talos log destinations.
 machine:
   certSANs:
     - 192.168.102.21
 
   logging:
     destinations:
-      - endpoint: "udp://10.102.209.253:12345"
+      - endpoint: "tcp://10.96.0.42:12346/"
         format: "json_lines"
 
   features:
     diskQuotaSupport: true
-
 ---
 apiVersion: v1alpha1
 kind: KubeClusterConfig
@@ -56,3 +56,8 @@ hostDNS:
 apiVersion: v1alpha1
 kind: SecurityProfileConfig
 workloadIsolation: true
+---
+apiVersion: v1alpha1
+kind: KmsgLogConfig
+name: remote-log
+url: tcp://10.96.0.42:12346/
