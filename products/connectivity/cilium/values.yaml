@@ -27,6 +27,11 @@ cilium:
     type: wireguard
     nodeEncryption: false
 
+  bpf:
+    masquerade: true
+    # Kata Containers expect an L2 pod device; switch to netkit-l2 if Kata pods fail to get networking.
+    datapathMode: netkit
+
   k8sServiceHost: localhost
   k8sServicePort: 7445
   kubeProxyReplacement: true
