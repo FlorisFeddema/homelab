@@ -1,0 +1,47 @@
+gatus-monitor:
+  appName: vikunja
+
+image:
+  repository: docker.io/vikunja/vikunja
+  tag: "2.9.1"
+
+secretInit:
+  image: docker.io/alpine/kubectl:1.38.0
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
+
+route:
+  hostname: vikunja.feddema.dev
+  parentRefs:
+    - name: envoy-gateway-private
+      namespace: envoy-gateway
+      sectionName: web-https
+    - name: envoy-gateway-public
+      namespace: envoy-gateway
+      sectionName: web-https
+
+persistence:
+  storageClass: ceph-block-nvme-2
+  size: 5Gi
+
+database:
+  replicas: 2
+  storageClass: ceph-block-nvme-2
+  size: 5Gi
+  backup:
+    enabled: true
+    storageClass: ceph-object-nvme-2
+    endpoint: http://rook-ceph-rgw-ceph-object-nvme-2.rook-ceph.svc:80
+    schedule: "0 15 4 * * *"
+    retentionPolicy: 14d
+
+oidc:
+  issuer: https://authentik.feddema.dev/application/o/vikunja/
+  clientId: QQr4P3akC0Y1GfQh6mBtsVIZMYKbW3q8GryKQ92s
+  # echo -n "<secret>" | kubeseal --cert https://sealedsecrets.feddema.dev/v1/cert.pem --raw --namespace vikunja --name vikunja-credentials
+  clientSecret: "AgDkP8y8uMjFJ4SKeY1Sot1akmVhjO54rikea9xAXFQRv8x+b3QxEeeKv/WSj7etQPI9U7gyHpQ9conCZrBu8HsSdn52HEcdZ4ckbDCcWodh1KAcNMQzDmY7Z57VA8bC4d4bTFH5/ksZQk6woKBXgKA2Pd+8ctteQ97TwjB9yVQDQpQpLTkE9ntnJrcBYPs4GHEzVZIPGcPTjQAeQIFon4qkqB/ixTX3w+z+hRzM/cugrl+YCU9MUfnVIAQKojeG3vp9ie3Ap91Ue0nxhOP6JCXRvKniDDQ7kb7y0OUr4Tr6CfVnXC/Qo1CXwA2ELzjdEmemS+rFnD3BDD21mlH/479M1fdYzufs19K9Ax2eOsV06AfmqTOiXc31XBtgeZ69uQ2nhUK4Tha4rNUT6qkEsmm5ER8DCFdlsr4yr9PRRR3LG0Rj2nVKt/axcs7cPsc27ls10nyUVEJQnZ8P+jYehJzIZrK0pEl2he32iR1eXhxQhRqPuuq7dr9qDbi0chF98hptiyuPw9EiV0/TGlTSv1zJh57GN/PlylvlwaeEfcpim1ESzphfYEO/57BbOws1XTHdl7wQEAQ6MxWGypQZ/PljDD7ejYv10A96+w+/jGmDjYXbI1Ru8IOoWtUeR1TBZUTlPEvOlNjDLZh28vELSkyFghIVbHMFCJBwYQGiZJeoOT9qpaohHgpChoU/ju0R/cAwtWiH0yYgiTCpJdmfraxA60z7ll+ApwPsHUd6H3tuiRHl4d35e5LQ09HkA4WB+IU3rMqRS3+JvP6+QS0OwWrw0xCY4jpRVv7YIO1twht49P8G5f0QWRhi2QNjX7cLyeCAUcGBFzA+2IUCSf8F78Yqam+9hNJpXDz+P5pvp7Oqtg=="

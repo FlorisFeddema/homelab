@@ -61,6 +61,8 @@ products:
       deploy: true
       autoSync: false
       serverSideApply: true
+    vikunja:
+      deploy: true
   monitoring:
     fluentBit:
       deploy: true

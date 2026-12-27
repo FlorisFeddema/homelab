@@ -1,0 +1,43 @@
+{{- if .Values.database.backup.enabled }}
+apiVersion: objectbucket.io/v1alpha1
+kind: ObjectBucketClaim
+metadata:
+  name: vikunja-postgres-backups
+spec:
+  bucketName: vikunja-postgres-backups
+  storageClassName: {{ .Values.database.backup.storageClass }}
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: vikunja-postgres-backups
+spec:
+  retentionPolicy: {{ .Values.database.backup.retentionPolicy | quote }}
+  configuration:
+    destinationPath: s3://vikunja-postgres-backups/cnpg
+    endpointURL: {{ .Values.database.backup.endpoint | quote }}
+    s3Credentials:
+      accessKeyId:
+        name: vikunja-postgres-backups
+        key: AWS_ACCESS_KEY_ID
+      secretAccessKey:
+        name: vikunja-postgres-backups
+        key: AWS_SECRET_ACCESS_KEY
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: vikunja-postgres
+spec:
+  cluster:
+    name: vikunja-postgres
+  schedule: {{ .Values.database.backup.schedule | quote }}
+  backupOwnerReference: self
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+{{- end }}
