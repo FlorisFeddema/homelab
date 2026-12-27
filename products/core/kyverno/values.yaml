@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: kyverno
-  publicEndpoints:
-    - name: kyverno
-  privateEndpoints:
-    - name: kyverno
 
 route:
   enabled: true
@@ -115,6 +111,10 @@ policy-reporter:
     trivy:
       enabled: true
       revisionHistoryLimit: 0
+      github:
+        disable: true
+      cveawg:
+        disable: true
       envVars:
         - name: GITHUB_TOKEN
           valueFrom:

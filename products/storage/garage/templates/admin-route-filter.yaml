@@ -1,0 +1,13 @@
+# Replaces whatever token the web admin login sends with the real admin token.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: HTTPRouteFilter
+metadata:
+  name: garage-admin-credential-injection
+  labels:
+    {{- include "garage.labels" . | nindent 4 }}
+spec:
+  credentialInjection:
+    overwrite: true
+    credential:
+      valueRef:
+        name: garage-admin-token

@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: jellyfin
-  publicEndpoints:
-    - name: jellyfin
-  privateEndpoints:
-    - name: jellyfin
 
 podSecurityContext: {}
 securityContext: {}

@@ -1,0 +1,15 @@
+image:
+  repository: alpine/kubectl
+  tag: 1.38.0
+
+talosctl:
+  image:
+    repository: ghcr.io/siderolabs/talosctl
+    tag: v1.15.0
+
+resources:
+  requests:
+    cpu: 10m
+    memory: 32Mi
+  limits:
+    memory: 128Mi

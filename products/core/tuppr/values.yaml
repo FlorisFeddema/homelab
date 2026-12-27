@@ -8,12 +8,12 @@ talosUpgrade:
 talos:
   image:
     repository: ghcr.io/siderolabs/talos
-    tag: v1.14.1
+    tag: v1.15.0
 
 kubernetes:
   image:
     repository: ghcr.io/siderolabs/kubelet
-    tag: v1.37.0
+    tag: v1.38.0
 
 tuppr:
   revisionHistoryLimit: 0
@@ -25,6 +25,8 @@ tuppr:
       enabled: true
     dashboards:
       enabled: true
+      annotations:
+        com.grafana/dashboard-folder: "Kubernetes"
 
   resources: {}
   # limits:

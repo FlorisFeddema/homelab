@@ -6,19 +6,6 @@ metadata:
     gatus-configfile: "1"
 data:
   {{ .Values.appName }}-monitor.yaml: |
-    {{ .Values.appName }}-endpoint-external: &{{ .Values.appName }}-endpoint-external
-      group: http-external
-      interval: 3m
-      conditions:
-        - '[STATUS] == 200'
-      client:
-        dns-resolver: 'udp://1.1.1.1:53'
-      alerts:
-        - type: telegram
-          send-on-resolved: true
-          failure-threshold: 6
-          success-threshold: 1
-
     {{ .Values.appName }}-endpoint-internal: &{{ .Values.appName }}-endpoint-internal
       group: http-internal
       interval: 3m
@@ -27,17 +14,20 @@ data:
       client:
         dns-resolver: 'udp://192.168.102.20:53'
     endpoints:
-    {{- range .Values.publicEndpoints }}
-      - name: {{ .name }}
-        url: {{ default (print "https://" .name ".feddema.dev"  ) .url }}
-        <<: *{{ $.Values.appName }}-endpoint-external
+    {{- if .Values.default }}
+      - name: {{ .Values.appName }}
+        url: https://{{ .Values.appName }}.feddema.dev
+        <<: *{{ .Values.appName }}-endpoint-internal
     {{- end }}
-    {{- range .Values.privateEndpoints }}
+    {{- range .Values.extraEndpoints }}
+    {{- if and (hasKey . "useDefaults") (not .useDefaults) }}
+    {{- toYaml (list (omit . "useDefaults")) | nindent 6 }}
+    {{- else }}
       - name: {{ .name }}
         url: {{ default (print "https://" .name ".feddema.dev"  ) .url }}
+        {{- with omit . "name" "url" "useDefaults" }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
         <<: *{{ $.Values.appName }}-endpoint-internal
     {{- end }}
-
-    {{- with .Values.extraEndpoints }}
-    {{- toYaml . | nindent 6 }}
     {{- end }}

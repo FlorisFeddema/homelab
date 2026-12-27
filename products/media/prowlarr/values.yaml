@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: prowlarr
-  publicEndpoints:
-    - name: prowlarr
-  privateEndpoints:
-    - name: prowlarr
 
 podSecurityContext:
   fsGroup: 5000
@@ -20,7 +16,7 @@ resources:
 image:
   registry: ghcr.io
   repository: linuxserver/prowlarr
-  tag: 2.6.5
+  tag: 3.2.1
 
 persistence:
   size: 1Gi

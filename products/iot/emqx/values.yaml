@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: emqx
-  publicEndpoints:
-    - name: emqx
-  privateEndpoints:
-    - name: emqx
 
 route:
   enabled: true
@@ -24,8 +20,15 @@ route:
     - path:
         type: PathPrefix
         value: /
+  filters:
+    - type: ResponseHeaderModifier
+      responseHeaderModifier:
+        set:
+          - name: content-security-policy
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://authentik.feddema.dev; base-uri 'self'; frame-src 'self'; frame-ancestors 'self'; form-action 'self' https://authentik.feddema.dev; object-src 'none'"
 
 emqx-operator:
+  development: false
   revisionHistoryLimit: 0
   replicaCount: 1
 
@@ -37,9 +40,8 @@ emqx-operator:
       cpu: 20m
       memory: 100Mi
 cluster:
-  replicas: 3
-  pdb:
-    minAvailable: 2
+  enabled: true
+  replicas: 1
 
   replicant:
     replicas: 0
@@ -50,7 +52,7 @@ cluster:
 
   image:
     repository: emqx/emqx
-    tag: 5.8.9
+    tag: 6.3.4
 
   listener:
     service:

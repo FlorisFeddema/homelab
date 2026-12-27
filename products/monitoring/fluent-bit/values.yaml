@@ -1,7 +1,7 @@
 fluent-bit:
   image:
     repository: cr.fluentbit.io/fluent/fluent-bit
-    tag: 5.1.2 #https://github.com/fluent/fluent-bit/issues/11846
+    tag: 5.2.2 #https://github.com/fluent/fluent-bit/issues/11846
 
   rbac:
     create: true
@@ -23,6 +23,8 @@ fluent-bit:
 
   dashboards:
     enabled: true
+    annotations:
+      com.grafana/dashboard-folder: "Observability"
 
   env:
     - name: NODE_NAME

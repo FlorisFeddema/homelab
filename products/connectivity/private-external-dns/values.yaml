@@ -5,7 +5,7 @@ external-dns:
   image:
     registry: registry.k8s.io
     repository: external-dns/external-dns
-    tag: v0.23.0
+    tag: v0.24.0
   sources:
     - service
     - crd
@@ -24,7 +24,7 @@ external-dns:
 
   sidecars:
     - name: adguard-webhook
-      image: ghcr.io/muhlba91/external-dns-provider-adguard:v11.1.3
+      image: ghcr.io/muhlba91/external-dns-provider-adguard:v12.0.0
       ports:
         - containerPort: 8080
           name: metrics

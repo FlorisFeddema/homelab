@@ -1,7 +1,7 @@
 coredns:
   image:
     repository: coredns/coredns
-    tag: 1.14.7
+    tag: 1.15.0
 
   replicaCount: 3
   resources:
@@ -31,7 +31,8 @@ coredns:
     - zones:
         - zone: .
           use_tcp: true
-      port: 53
+      port: 5353
+      servicePort: 53
       plugins:
         - name: errors
         - name: health
@@ -51,8 +52,10 @@ coredns:
             fallthrough in-addr.arpa ip6.arpa
             ttl 30
         - name: forward
-          parameters: . /etc/resolv.conf
+          parameters: . 192.168.102.20 /etc/resolv.conf
           configBlock: |-
+            policy sequential
+            failover SERVFAIL REFUSED
             max_concurrent 1000
         - name: cache
           parameters: 30
@@ -77,11 +80,10 @@ coredns:
           k8s-app: kube-dns
     - maxSkew: 1
       topologyKey: kubernetes.io/hostname
-      whenUnsatisfiable: ScheduleAnyway
+      whenUnsatisfiable: DoNotSchedule
       labelSelector:
         matchLabels:
           k8s-app: kube-dns
 
   podDisruptionBudget:
     minAvailable: 2
-

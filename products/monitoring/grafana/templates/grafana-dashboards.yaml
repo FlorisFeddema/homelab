@@ -6,6 +6,12 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: {{ $dashboardName | trunc 63 | trimSuffix "-" }}
+  annotations:
+    {{- if hasPrefix "tekton-" $dashboardName }}
+    com.grafana/dashboard-folder: "Development"
+    {{- else }}
+    com.grafana/dashboard-folder: "Kubernetes"
+    {{- end }}
   labels:
     grafana_dashboard: "1"
 data:

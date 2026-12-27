@@ -1,0 +1,14 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: garage-init-rpc-secret
+  annotations:
+    argocd.argoproj.io/sync-wave: "-4"
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: garage-init-rpc-secret
+subjects:
+  - kind: ServiceAccount
+    name: garage-init-rpc-secret
+    namespace: {{ .Release.Namespace }}

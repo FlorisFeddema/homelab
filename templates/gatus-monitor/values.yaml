@@ -1,5 +1,5 @@
 appName: ''
 
-privateEndpoints: []
-publicEndpoints: []
+default: true
+# Set useDefaults: false on an endpoint to supply its complete Gatus configuration.
 extraEndpoints: []

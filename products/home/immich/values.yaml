@@ -1,11 +1,23 @@
 gatus-monitor:
   appName: immich
-  publicEndpoints:
-    - name: immich
-  privateEndpoints:
-    - name: immich
 
 immich:
+  redis:
+    networkPolicy:
+      egressRules:
+        - selectors:
+            - namespaceSelector:
+                matchLabels:
+                  kubernetes.io/metadata.name: coredns
+              podSelector:
+                matchLabels:
+                  k8s-app: kube-dns
+          ports:
+            - port: 5353
+              protocol: UDP
+            - port: 5353
+              protocol: TCP
+
   persistence:
     size: 200Gi
     storageClass: 'ceph-file-nvme-2'
@@ -63,6 +75,15 @@ immich:
         memory: 1Gi
       limits:
         memory: 5Gi
+
+    animals:
+      enabled: true
+      resources:
+        requests:
+          cpu: 10m
+          memory: 128Mi
+        limits:
+          memory: 1Gi
 
   server:
     resources:

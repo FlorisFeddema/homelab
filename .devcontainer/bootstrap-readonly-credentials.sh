@@ -8,9 +8,6 @@ log() {
 
 readonly credentials_dir="${DEVCONTAINER_CREDENTIALS_DIR:-"${HOME}/.config/homelab-devcontainer"}"
 readonly service_account_namespace="homelab-devcontainer"
-readonly grafana_mcp_namespace="grafana-mcp-server"
-readonly grafana_mcp_secret_name="grafana-mcp-bearer-auth-secret"
-readonly grafana_mcp_url="https://grafana.mcp.feddema.dev/mcp"
 
 if [[ $# -ne 1 ]]; then
     echo "Usage: $0 <devcontainer-user>" >&2
@@ -78,23 +75,11 @@ if [[ -z "${token}" ]]; then
     exit 1
 fi
 
-log "Reading the Grafana MCP credential."
-grafana_mcp_key="$(
-    kubectl --namespace "${grafana_mcp_namespace}" get secret "${grafana_mcp_secret_name}" \
-        --output "jsonpath={.data.${service_account_name}}" 2>/dev/null
-)"
-if [[ -z "${grafana_mcp_key}" ]]; then
-    echo "No Grafana MCP credential exists for ${service_account_name}. Wait for Argo CD to sync the grafana-mcp-server app." >&2
-    exit 1
-fi
-
-log "Decoding the Kubernetes and Grafana MCP credentials."
+log "Decoding the Kubernetes credential."
 if base64 --decode </dev/null >/dev/null 2>&1; then
     token="$(printf '%s' "${token}" | base64 --decode)"
-    grafana_mcp_key="$(printf '%s' "${grafana_mcp_key}" | base64 --decode)"
 else
     token="$(printf '%s' "${token}" | base64 -D)"
-    grafana_mcp_key="$(printf '%s' "${grafana_mcp_key}" | base64 -D)"
 fi
 
 log "Reading the active Kubernetes server and certificate authority."
@@ -131,29 +116,7 @@ users:
       token: ${token}
 EOF
 
-log "Writing the Grafana MCP configuration."
-cat > "${credentials_dir}/mcp-config.json" <<EOF
-{
-  "mcpServers": {
-    "grafana": {
-      "type": "http",
-      "url": "${grafana_mcp_url}",
-      "headers": {
-        "Authorization": "Bearer ${grafana_mcp_key}"
-      },
-      "tools": ["*"]
-    }
-  }
-}
-EOF
-
-jq \
-    --arg auth "${grafana_mcp_key}" \
-    '.mcpServers.grafana.headers.Authorization = $auth' \
-    "${credentials_dir}/mcp-config.json" > "${credentials_dir}/mcp-config.json.tmp"
-mv "${credentials_dir}/mcp-config.json.tmp" "${credentials_dir}/mcp-config.json"
-
 log "Generating the read-only Talos configuration."
 talosctl config new --roles=os:reader --nodes "${talos_nodes}" "${credentials_dir}/talosconfig"
 
-log "Read-only Kubernetes, Talos, and Grafana MCP credentials written to ${credentials_dir}."
+log "Read-only Kubernetes and Talos credentials written to ${credentials_dir}."

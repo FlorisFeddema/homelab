@@ -3,10 +3,11 @@ products:
     argoCd:
       deploy: true
       namespace: argocd
-    argoEvents:
+    debugging:
       deploy: true
-      serverSideApply: true
     descheduler:
+      deploy: true
+    kataContainers:
       deploy: true
     kyverno:
       deploy: true
@@ -26,8 +27,11 @@ products:
     kubernetesReplicator:
       deploy: true
   ai:
-    grafanaMcpServer:
+    llmkube:
       deploy: true
+      serverSideApply: true
+      serverSideDiff: true
+      skipSchemaValidation: true
   connectivity:
     adguard:
       deploy: true
@@ -50,12 +54,15 @@ products:
     privateExternalDns:
       deploy: true
   development:
-    argoWorkflows:
-      deploy: true
-      serverSideApply: true
     devcontainerUsers:
       deploy: true
       namespace: homelab-devcontainer
+    tekton:
+      deploy: true
+      autoSync: false
+      serverSideApply: true
+    vikunja:
+      deploy: true
   monitoring:
     fluentBit:
       deploy: false
@@ -63,8 +70,19 @@ products:
     alloy:
       deploy: true
       autoSync: false
+    drmExporter:
+      deploy: true
+      serverSideApply: true
     prometheus:
       deploy: true
+      ignoreDifferences:
+        - group: ""
+          kind: Secret
+          name: etcd-client-cert
+          namespace: prometheus
+          jsonPointers:
+            - /data
+            - /metadata/annotations
     loki:
       deploy: true
     gatus:
@@ -94,6 +112,14 @@ products:
       deploy: true
     donetick:
       deploy: true
+      ignoreDifferences:
+        - group: ""
+          kind: Secret
+          name: donetick-jwt
+          namespace: donetick
+          jsonPointers:
+            - /data
+            - /metadata/annotations
   iot:
     emqx:
       deploy: true
@@ -159,6 +185,18 @@ products:
       deploy: true
     harbor:
       deploy: true
+      autoSync: true
+    garage:
+      deploy: true
+      autoSync: false
+      ignoreDifferences:
+        - group: ""
+          kind: Secret
+          name: garage-rpc-secret
+          namespace: garage
+          jsonPointers:
+            - /data
+            - /metadata/annotations
     rookCeph:
       deploy: true
       autoSync: false

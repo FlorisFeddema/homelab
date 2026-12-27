@@ -2,32 +2,35 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu
 
 ARG TARGETARCH
 # renovate: datasource=github-releases depName=mikefarah/yq
-ARG YQ_VERSION=v4.53.6
+ARG YQ_VERSION=v4.55.1
 # renovate: datasource=github-releases depName=kubernetes/kubernetes
-ARG KUBECTL_VERSION=v1.37.0
+ARG KUBECTL_VERSION=v1.38.0
 # renovate: datasource=github-releases depName=argoproj/argo-cd
-ARG ARGOCD_VERSION=v3.5.3
+ARG ARGOCD_VERSION=v3.6.7
 # renovate: datasource=github-releases depName=siderolabs/talos
-ARG TALOS_VERSION=v1.14.1
+ARG TALOS_VERSION=v1.15.0
 # renovate: datasource=github-releases depName=helm/helm
-ARG HELM_VERSION=v4.3.0
+ARG HELM_VERSION=v4.3.3
 # renovate: datasource=github-releases depName=bitnami-labs/sealed-secrets
-ARG KUBESEAL_VERSION=v0.40.0
+ARG KUBESEAL_VERSION=v0.41.2
+# renovate: datasource=github-releases depName=kyverno/kyverno
+ARG KYVERNO_VERSION=v1.20.0
+# renovate: datasource=github-releases depName=cilium/cilium-cli
+ARG CILIUM_VERSION=v0.20.3
 # renovate: datasource=github-releases depName=ahmetb/kubectx
 ARG KUBENS_VERSION=v0.11.0
 # renovate: datasource=github-releases depName=stern/stern
-ARG STERN_VERSION=v1.34.0
+ARG STERN_VERSION=v1.35.0
 # renovate: datasource=github-releases depName=github/copilot-cli
-ARG COPILOT_VERSION=v1.0.86
+ARG COPILOT_VERSION=v1.0.129
 # renovate: datasource=github-releases depName=cli/cli
-ARG GH_VERSION=v2.101.0
+ARG GH_VERSION=v2.108.0
 
 RUN apt-get update \
     && apt-get install --yes --no-install-recommends ca-certificates curl jq \
     && rm -rf /var/lib/apt/lists/*
 
-RUN install -d --owner=vscode --group=vscode /home/vscode/.copilot \
-    && ln -s /home/vscode/.config/homelab-devcontainer/mcp-config.json /home/vscode/.copilot/mcp-config.json
+RUN install -d --owner=vscode --group=vscode /home/vscode/.copilot
 
 RUN install_script="$(mktemp)" \
     && curl --fail --location --silent --show-error \
@@ -37,11 +40,13 @@ RUN install_script="$(mktemp)" \
     && rm -f "${install_script}"
 
 RUN case "${TARGETARCH}" in \
-        amd64) arch="amd64"; kubectx_arch="x86_64" ;; \
-        arm64) arch="arm64"; kubectx_arch="arm64" ;; \
+        amd64) arch="amd64"; archive_arch="x86_64" ;; \
+        arm64) arch="arm64"; archive_arch="arm64" ;; \
         *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
     esac \
     && temp_dir="$(mktemp -d)" \
+    && kyverno_archive="kyverno-cli_${KYVERNO_VERSION}_linux_${archive_arch}.tar.gz" \
+    && cilium_archive="cilium-linux-${arch}.tar.gz" \
     && curl --fail --location --silent --show-error \
         --output /usr/local/bin/yq \
         "https://github.com/mikefarah/yq/releases/download/${YQ_VERSION}/yq_linux_${arch}" \
@@ -65,8 +70,26 @@ RUN case "${TARGETARCH}" in \
     && tar --extract --gzip --file "${temp_dir}/kubeseal.tar.gz" --directory "${temp_dir}" \
     && install "${temp_dir}/kubeseal" /usr/local/bin/kubeseal \
     && curl --fail --location --silent --show-error \
+        --output "${temp_dir}/${kyverno_archive}" \
+        "https://github.com/kyverno/kyverno/releases/download/${KYVERNO_VERSION}/${kyverno_archive}" \
+    && curl --fail --location --silent --show-error \
+        --output "${temp_dir}/kyverno-checksums.txt" \
+        "https://github.com/kyverno/kyverno/releases/download/${KYVERNO_VERSION}/checksums.txt" \
+    && (cd "${temp_dir}" && grep " ${kyverno_archive}$" kyverno-checksums.txt | sha256sum --check) \
+    && tar --extract --gzip --file "${temp_dir}/${kyverno_archive}" --directory "${temp_dir}" kyverno \
+    && install "${temp_dir}/kyverno" /usr/local/bin/kyverno \
+    && curl --fail --location --silent --show-error \
+        --output "${temp_dir}/${cilium_archive}" \
+        "https://github.com/cilium/cilium-cli/releases/download/${CILIUM_VERSION}/${cilium_archive}" \
+    && curl --fail --location --silent --show-error \
+        --output "${temp_dir}/${cilium_archive}.sha256sum" \
+        "https://github.com/cilium/cilium-cli/releases/download/${CILIUM_VERSION}/${cilium_archive}.sha256sum" \
+    && (cd "${temp_dir}" && sha256sum --check "${cilium_archive}.sha256sum") \
+    && tar --extract --gzip --file "${temp_dir}/${cilium_archive}" --directory "${temp_dir}" cilium \
+    && install "${temp_dir}/cilium" /usr/local/bin/cilium \
+    && curl --fail --location --silent --show-error \
         --output "${temp_dir}/kubens.tar.gz" \
-        "https://github.com/ahmetb/kubectx/releases/download/${KUBENS_VERSION}/kubens_${KUBENS_VERSION}_linux_${kubectx_arch}.tar.gz" \
+        "https://github.com/ahmetb/kubectx/releases/download/${KUBENS_VERSION}/kubens_${KUBENS_VERSION}_linux_${archive_arch}.tar.gz" \
     && tar --extract --gzip --file "${temp_dir}/kubens.tar.gz" --directory "${temp_dir}" \
     && install "${temp_dir}/kubens" /usr/local/bin/kubens \
     && curl --fail --location --silent --show-error \

@@ -14,6 +14,17 @@ Primary model:
 
 Detailed Helm chart management guidance is scoped to chart files in `.github/instructions/helm-chart-management.instructions.md`.
 
+## Documentation
+
+- Keep the root README focused on the repository overview and shared workflows.
+- Do not add product-specific configuration recaps, implementation notes, or routine verification commands to the README merely because a chart changed. Treat manifests and values as the source of truth.
+- Update documentation only when a change affects a documented user-facing workflow or the user explicitly requests it.
+
+## Scripts
+
+- Do not add new scripts to the repository, including test, helper, or validation scripts, unless the user explicitly requests or confirms them.
+- Prefer existing tools and tests or one-off commands for validation.
+
 ## GitOps-Only Changes
 
 - Make every cluster configuration change in this repository and deploy it through the GitOps workflow.
@@ -85,18 +96,13 @@ Useful CLIs:
 
 The devcontainer installs all of these CLIs.
 
-## MCP Servers Available To Copilot
+## MCP Server Available To Copilot
 
-These MCP servers are deployed in-cluster and intended for Copilot agent usage:
+This MCP server is deployed in-cluster and intended for Copilot agent usage:
 
 - Argo CD MCP server
   - Route: `https://argocd.mcp.feddema.dev`
   - Mode: read-only (`MCP_READ_ONLY=true`)
-- Grafana MCP server
-  - Route: `https://grafana.mcp.feddema.dev`
-  - Mode: write actions disabled (`--disable-write`)
-
-Both servers are enabled in `chart/values.yaml` under `products.ai`.
 
 ## External Dependencies
 

@@ -1,8 +1,8 @@
 apiVersion: v2
 name: vpa
-version: 1.0.31
+version: 1.0.35
 
 dependencies:
   - name: vpa
-    version: 5.1.0
+    version: 5.2.3
     repository: https://charts.fairwinds.com/stable

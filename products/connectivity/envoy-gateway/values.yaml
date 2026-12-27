@@ -28,10 +28,25 @@ defaultTlsCertificate:
   domains:
     - "feddema.dev"
     - "*.feddema.dev"
-    - "*.mcp.feddema.dev"
+    - "s3.garage.feddema.dev"
+    - "*.s3.garage.feddema.dev"
 
 httpRedirect:
   statusCode: 301
+
+apexRedirect:
+  enabled: true
+  hostname: feddema.dev
+  target:
+    hostname: github.com
+    path: /FlorisFeddema
+  statusCode: 301
+
+securityTxt:
+  enabled: true
+  target:
+    hostname: raw.githubusercontent.com
+    path: /FlorisFeddema/homelab/main/security.txt
 
 waf:
   enabled: true
@@ -39,7 +54,7 @@ waf:
     name: composer
     # Composer 0.11.0 uses the Envoy 1.39-dev SDK. Revalidate ABI compatibility
     # before changing either the Envoy Gateway or Composer version.
-    image: ghcr.io/tetratelabs/built-on-envoy/composer:0.11.0@sha256:982d971b55c5223ac0c97e7bc8b47d600149a6fbb162b9d251fc5b263cfeb5b8
+    image: ghcr.io/tetratelabs/built-on-envoy/composer:0.18.0@sha256:589944c5887e85620c202b2bb5cbd07814a6addfdedd0467e879184c41489827
     volumeName: dynamic-modules
     mountPath: /etc/envoy/dynamic-modules
     libraryPath: /etc/envoy/dynamic-modules/libcomposer.so
@@ -109,3 +124,5 @@ gateway-addons-helm:
   dashboard:
     labels:
       grafana_dashboard: '1'
+    annotations:
+      com.grafana/dashboard-folder: "Connectivity"

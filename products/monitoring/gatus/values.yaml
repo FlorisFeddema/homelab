@@ -1,10 +1,6 @@
 gatus-monitor:
   appName: gatus
-  publicEndpoints:
-    - name: gatus
-    - name: status
-  privateEndpoints:
-    - name: gatus
+  extraEndpoints:
     - name: status
 
 database:

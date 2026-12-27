@@ -1,9 +1,5 @@
 gatus-monitor:
   appName: radarr
-  publicEndpoints:
-    - name: radarr
-  privateEndpoints:
-    - name: radarr
 
 podSecurityContext:
   fsGroup: 5000
@@ -21,7 +17,7 @@ resources:
 image:
   registry: ghcr.io
   repository: linuxserver/radarr
-  tag: 6.4.4
+  tag: 7.1.2
 
 persistence:
   size: 1Gi

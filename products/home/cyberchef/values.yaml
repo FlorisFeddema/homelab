@@ -1,10 +1,6 @@
 gatus-monitor:
   appName: cyberchef
-  publicEndpoints:
-    - name: cyberchef
-    - name: tools
-  privateEndpoints:
-    - name: cyberchef
+  extraEndpoints:
     - name: tools
 
 cyberchef:

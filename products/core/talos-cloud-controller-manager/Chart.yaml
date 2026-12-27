@@ -1,8 +1,8 @@
 apiVersion: v2
 name: talos-cloud-controller-manager
-version: 1.0.12
+version: 1.0.13
 
 dependencies:
   - name: talos-cloud-controller-manager
-    version: 0.5.8
+    version: 0.5.9
     repository: oci://ghcr.io/siderolabs/charts

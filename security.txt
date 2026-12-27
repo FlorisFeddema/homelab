@@ -1,0 +1,3 @@
+Contact: mailto:admin@feddema.dev
+Expires: 2027-12-21T00:00:00.000Z
+Canonical: https://raw.githubusercontent.com/FlorisFeddema/homelab/main/security.txt

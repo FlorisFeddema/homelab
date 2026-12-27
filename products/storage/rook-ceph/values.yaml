@@ -1,15 +1,11 @@
 gatus-monitor:
   appName: ceph
-  publicEndpoints:
-    - name: ceph
-  privateEndpoints:
-    - name: ceph
 
 cephDashboardSSO:
   kubectl:
     image:
       repository: alpine/kubectl
-      tag: 1.37.0
+      tag: 1.38.0
 
 ceph-csi-drivers:
   namespace: rook-ceph # namespace:operator
@@ -209,9 +205,8 @@ rook-ceph-cluster:
       CephOSDDownHigh:
         for: 5m
       
-
   cephImage:
-    tag: v20.2.4
+    tag: v20.2.6
     repository: quay.io/ceph/ceph
 
   route:
@@ -252,17 +247,15 @@ rook-ceph-cluster:
           keyRotationPolicy: KeyGeneration
           keyGeneration: 3
         allowedCiphers:
-        - aes
         - aes256k
         csi:
           keyRotationPolicy: KeyGeneration
-          keyGeneration: 2
+          keyGeneration: 4
           keepPriorKeyCountMax: 1  # keep one prior key also
-          keyType: aes # aes256k from linux kernel 7
+          keyType: aes256k
         rbdMirrorPeer:
           keyRotationPolicy: KeyGeneration
-          keyGeneration: 2
-          keyType: aes # aes256k from linux kernel 7
+          keyGeneration: 3
 
     cephConfig:
       global:
@@ -295,19 +288,11 @@ rook-ceph-cluster:
         bdev_enable_discard: 'false'
       mgr:
         log_max_recent: "100" # quote
+        mgr/crash/retain_interval: '43200'
         mgr/dashboard/standby_behaviour: 'error'
         mgr/dashboard/FEATURE_TOGGLE_NFS: 'false'
         mgr/dashboard/FEATURE_TOGGLE_ISCSI: 'false'
         mgr/dashboard/FEATURE_TOGGLE_MIRRORING: 'false'
-    
-    healthCheck:
-      muteHealthWarning:
-        AUTH_INSECURE_CLIENT_KEY_TYPE:
-          policy: mute
-        AUTH_INSECURE_KEYS_ALLOWED:
-          policy: mute
-        AUTH_INSECURE_KEYS_CREATABLE:
-          policy: mute
 
     dashboard:
       ssl: false
@@ -354,7 +339,7 @@ rook-ceph-cluster:
                 app: rook-ceph-mgr
 
     crashCollector:
-      daysToRetain: 7
+      daysToRetain: 0 # Use the Ceph manager retention interval for sub-day cleanup.
     logCollector:
       maxLogSize: 100M
 
@@ -389,14 +374,14 @@ rook-ceph-cluster:
             - name: /dev/disk/by-id/nvme-nvme.1e4b-4e4448353735523030303937365031313130-4c6578617220535344204e4d36323020325442-00000001
               config:
                 deviceClass: nvme
+            - name: /dev/disk/by-id/ata-OOS20000G_0004WR10
+              config:
+                deviceClass: hdd
         - name: korris-1
           devices:
             - name: /dev/disk/by-id/nvme-nvme.1e4b-4e4448353735523030323137395031313130-4c6578617220535344204e4d36323020325442-00000001
               config:
                 deviceClass: nvme
-            - name: /dev/disk/by-id/ata-OOS20000G_0004WR10
-              config:
-                deviceClass: hdd
         - name: tasuq-1
           devices:
             - name: /dev/disk/by-id/nvme-nvme.1e4b-4e4448353735523030343131325031313130-4c6578617220535344204e4d36323020325442-00000001
@@ -544,9 +529,9 @@ rook-ceph-cluster:
           resources:
             requests:
               cpu: 30m
-              memory: 512Mi
+              memory: 700Mi
             limits:
-              memory: 1Gi
+              memory: 1400Mi
       storageClass:
         enabled: true
         isDefault: false
