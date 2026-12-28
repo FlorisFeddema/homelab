@@ -1,4 +1,3 @@
-# Follow products/monitoring/alloy/README.md before switching the Talos log destinations.
 machine:
   certSANs:
     - 192.168.102.21

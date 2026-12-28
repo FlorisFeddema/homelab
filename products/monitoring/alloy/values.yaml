@@ -59,12 +59,6 @@ alloy:
           }
 
           rule {
-            source_labels = ["__meta_kubernetes_pod_annotation_fluentbit_io_exclude"]
-            regex         = "true"
-            action        = "drop"
-          }
-
-          rule {
             source_labels = ["__meta_kubernetes_pod_annotation_logs_grafana_com_scrape"]
             regex         = "false"
             action        = "drop"
@@ -287,7 +281,6 @@ alloy:
     type: daemonset
     revisionHistoryLimit: 1
     podAnnotations:
-      fluentbit.io/exclude: "true"
       logs.grafana.com/scrape: "false"
     tolerations:
       - operator: Exists

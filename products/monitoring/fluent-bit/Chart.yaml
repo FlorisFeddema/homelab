@@ -1,8 +1,0 @@
-apiVersion: v2
-name: fluent-bit
-version: 1.0.17
-
-dependencies:
-  - name: fluent-bit
-    version: 0.59.1
-    repository: oci://ghcr.io/fluent/helm-charts
