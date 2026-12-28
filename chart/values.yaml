@@ -64,7 +64,6 @@ products:
   monitoring:
     alloy:
       deploy: true
-      autoSync: false
     drmExporter:
       deploy: true
       serverSideApply: true
