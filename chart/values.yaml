@@ -61,8 +61,6 @@ products:
       deploy: true
       autoSync: false
       serverSideApply: true
-    vikunja:
-      deploy: true
   monitoring:
     fluentBit:
       # Keep the existing collector until Alloy is synced and the Talos cutover is verified.
