@@ -7,6 +7,8 @@ talosctl:
     repository: ghcr.io/siderolabs/talosctl
     tag: v1.15.0
 
+sleepSeconds: 3600
+
 resources:
   requests:
     cpu: 10m
