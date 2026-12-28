@@ -40,6 +40,10 @@ alloy:
         memory: 96Mi
     configMap:
       content: |-
+        logging {
+          level = "warn"
+        }
+
         discovery.kubernetes "pods" {
           role = "pod"
 

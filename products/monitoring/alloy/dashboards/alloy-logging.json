@@ -79,12 +79,14 @@
       },
       "id": 3,
       "options": {
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
         "showTime": true,
         "wrapLogMessage": true
       },
       "targets": [
         {
-          "expr": "{job=\"talos\"} | json | talos_level=~\"warn|error|fatal\"",
+          "expr": "{job=\"talos\", talos_level=~\"warn|error|fatal\"} | json message=\"msg\" | label_format level=\"{{.talos_level}}\" | line_format `{{if .message}}{{if .node}}{{.node}}{{if .talos_service}}/{{.talos_service}}{{else if .priority}}/kernel{{end}}: {{end}}{{trim .message}}{{else}}{{ __line__ }}{{end}}`",
           "refId": "A"
         }
       ],
@@ -104,12 +106,14 @@
       },
       "id": 4,
       "options": {
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
         "showTime": true,
         "wrapLogMessage": true
       },
       "targets": [
         {
-          "expr": "{job=\"kubernetes-events\", event_type=\"Warning\"} | json",
+          "expr": "{job=\"kubernetes-events\", event_type=\"Warning\"} | json message=\"msg\", reason=\"reason\", kind=\"kind\", name=\"name\", count=\"count\" | line_format `{{if .message}}{{if .reason}}{{.reason}} {{end}}{{if .kind}}{{.kind}} {{end}}{{if .namespace}}{{.namespace}}/{{end}}{{.name}}: {{trim .message}}{{if and .count (ne .count \"1\")}} (x{{.count}}){{end}}{{else}}{{ __line__ }}{{end}}`",
           "refId": "A"
         }
       ],
@@ -129,12 +133,14 @@
       },
       "id": 5,
       "options": {
+        "enableLogDetails": true,
+        "prettifyLogMessage": false,
         "showTime": true,
         "wrapLogMessage": true
       },
       "targets": [
         {
-          "expr": "{job=\"kube-audit\"} | json",
+          "expr": "{job=\"kube-audit\"} | json verb=\"verb\", uri=\"requestURI\", actor=\"user.username\", status_code=\"responseStatus.code\" | line_format `{{if .verb}}{{if .status_code}}{{.status_code}} {{end}}{{.verb}} {{.uri}}{{if .actor}} by {{.actor}}{{end}}{{else}}{{ __line__ }}{{end}}`",
           "refId": "A"
         }
       ],
