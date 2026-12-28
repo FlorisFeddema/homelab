@@ -74,6 +74,10 @@ wafPolicy:
     - Include @coraza.conf
     - SecRuleEngine DetectionOnly
     - SecResponseBodyAccess Off
+    # Stream Garage S3 request bodies without buffering; keep header and URI inspection.
+    - >-
+      SecRule REQUEST_HEADERS:Host "@rx (?i)^(?:[a-z0-9-]+\.)*s3\.garage\.feddema\.dev(?::[0-9]+)?$"
+      "id:100001,phase:1,pass,nolog,t:none,ctl:requestBodyAccess=Off"
     - Include @crs-setup.conf
     - Include @owasp_crs/*.conf
 
