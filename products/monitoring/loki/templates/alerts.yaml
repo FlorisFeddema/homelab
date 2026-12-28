@@ -15,7 +15,7 @@ spec:
             summary: Loki is discarding rate-limited log samples
             description: Loki discarded {{ `{{ $value }}` }} log samples in the last 15 minutes because of ingestion rate limits.
         - alert: LokiWritePathUnavailable
-          expr: sum(up{namespace="loki",job="loki/loki-distributor"}) < 2 or sum(up{namespace="loki",job="loki/loki-ingester"}) < 3
+          expr: (sum(up{namespace="loki",job="loki/loki-distributor"}) or vector(0)) < 2 or (sum(up{namespace="loki",job="loki/loki-ingester"}) or vector(0)) < 3
           for: 5m
           labels:
             severity: critical
@@ -23,13 +23,21 @@ spec:
             summary: Loki write path is unavailable
             description: Loki has fewer healthy distributors or ingesters than its configured replica count.
         - alert: LokiReadPathUnavailable
-          expr: sum(up{namespace="loki",job="loki/loki-query-frontend"}) < 2 or sum(up{namespace="loki",job="loki/loki-querier"}) < 2
+          expr: (sum(up{namespace="loki",job="loki/loki-query-frontend"}) or vector(0)) < 2 or (sum(up{namespace="loki",job="loki/loki-querier"}) or vector(0)) < 2
           for: 5m
           labels:
             severity: critical
           annotations:
             summary: Loki read path is unavailable
             description: Loki has fewer healthy query frontends or queriers than its configured replica count.
+        - alert: LokiRolloutOperatorUnavailable
+          expr: (sum(kube_deployment_status_replicas_available{namespace="loki",deployment="loki-rollout-operator"}) or vector(0)) < 1
+          for: 10m
+          labels:
+            severity: warning
+          annotations:
+            summary: Loki rollout operator is unavailable
+            description: Loki ingester rollouts cannot proceed until the rollout operator is available.
         - alert: LokiCompactorStalled
           expr: time() - max(loki_compactor_apply_retention_last_successful_run_timestamp_seconds{namespace="loki"}) > 86400
           for: 1h

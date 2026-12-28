@@ -41,7 +41,7 @@ loki:
       per_stream_rate_limit_burst: 6MB
       max_global_streams_per_user: 5000
     commonConfig:
-      replication_factor: 2
+      replication_factor: 3
     compactor:
       delete_request_store: s3
       compaction_interval: 10m
@@ -90,6 +90,8 @@ loki:
 
   ingester:
     replicas: 3
+    strategy:
+      type: OnDelete
     resources:
       limits:
         memory: 2000Mi
@@ -110,8 +112,9 @@ loki:
             app.kubernetes.io/name: '{{ include "loki.name" . }}'
             app.kubernetes.io/instance: '{{ .Release.Name }}'
       - maxSkew: 1
+        minDomains: 3
         topologyKey: topology.kubernetes.io/zone
-        whenUnsatisfiable: ScheduleAnyway
+        whenUnsatisfiable: DoNotSchedule
         labelSelector:
           matchLabels:
             app.kubernetes.io/component: ingester
@@ -186,6 +189,11 @@ loki:
 
   ruler:
     enabled: false
+
+  rollout_operator:
+    enabled: true
+    webhooks:
+      enabled: false
 
   memcached:
     enabled: false

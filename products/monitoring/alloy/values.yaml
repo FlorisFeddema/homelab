@@ -108,9 +108,12 @@ alloy:
         }
 
         loki.source.file "pod_logs" {
-          targets       = discovery.relabel.pod_logs.output
-          tail_from_end = true
-          forward_to    = [loki.process.pod_logs.receiver]
+          targets    = discovery.relabel.pod_logs.output
+          forward_to = [loki.process.pod_logs.receiver]
+
+          file_match {
+            enabled = true
+          }
         }
 
         loki.process "pod_logs" {
@@ -198,8 +201,6 @@ alloy:
             job      = "kube-audit",
             node     = sys.env("NODE_NAME"),
           }]
-          tail_from_end = true
-
           file_match {
             enabled = true
           }
@@ -276,7 +277,7 @@ alloy:
             remote_timeout      = "10s"
             min_backoff_period  = "500ms"
             max_backoff_period  = "5m"
-            max_backoff_retries = 10
+            max_backoff_retries = 0
             retry_on_http_429   = true
           }
         }

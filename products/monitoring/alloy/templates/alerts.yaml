@@ -21,7 +21,7 @@ spec:
             severity: critical
           annotations:
             summary: Alloy is dropping logs
-            description: Alloy dropped {{ `{{ $value }}` }} log entries after exhausting Loki retries.
+            description: Alloy dropped {{ `{{ $value }}` }} log entries while writing to Loki.
         - alert: AlloyLokiWriteRetries
           expr: sum(increase(loki_write_batch_retries_total{namespace="alloy"}[15m])) > 20
           for: 10m
