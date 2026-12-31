@@ -1,4 +1,24 @@
 alloy:
+  loggingIngress:
+    talos:
+      # Keep the logging endpoints in talos/cluster.yaml in sync with these values.
+      clusterIP: "10.96.0.42"
+      port: 12346
+    unifi:
+      loadBalancerIP: "192.168.102.40"
+      port: 1514
+      sourceCIDR: "192.168.4.1/32"
+
+  egress:
+    kubeAPIServerPort: 6443
+    dns:
+      namespace: coredns
+      # CoreDNS container port; Cilium enforces policy after Service translation.
+      port: 5353
+    loki:
+      namespace: loki
+      port: 3100
+
   crds:
     create: false
 
@@ -8,6 +28,7 @@ alloy:
         type: RuntimeDefault
 
   alloy:
+    listenPort: 12345
     clustering:
       enabled: true
       name: gerador-logs
@@ -122,7 +143,7 @@ alloy:
         }
 
         otelcol.receiver.tcplog "talos" {
-          listen_address = "0.0.0.0:12346"
+          listen_address = "0.0.0.0:{{ .Values.loggingIngress.talos.port }}"
 
           output {
             logs = [otelcol.exporter.loki.talos.input]
@@ -189,6 +210,18 @@ alloy:
 
           stage.output {
             source = "body"
+          }
+
+          forward_to = [loki.write.local.receiver]
+        }
+
+        loki.source.syslog "unifi" {
+          listener {
+            address       = "0.0.0.0:{{ .Values.loggingIngress.unifi.port }}"
+            protocol      = "udp"
+            // Keep the CEF payload intact without assuming a syslog header format.
+            syslog_format = "raw"
+            labels        = { cluster = "homelab", job = "unifi" }
           }
 
           forward_to = [loki.write.local.receiver]
@@ -273,7 +306,7 @@ alloy:
         loki.write "local" {
           endpoint {
             name                = "loki"
-            url                 = "http://loki-distributor.loki.svc.cluster.local:3100/loki/api/v1/push"
+            url                 = "http://loki-distributor.{{ .Values.egress.loki.namespace }}.svc.cluster.local:{{ .Values.egress.loki.port }}/loki/api/v1/push"
             remote_timeout      = "10s"
             min_backoff_period  = "500ms"
             max_backoff_period  = "5m"
