@@ -1,0 +1,7 @@
+# Must match the groups prefix of the KubeAuthenticationConfig in talos/controlplane.yaml.
+groupPrefix: "oidc:"
+
+# Authentik group name -> ClusterRoles bound to it.
+groupBindings:
+  kubernetes-admins:
+    - cluster-admin

@@ -155,6 +155,9 @@ products:
       deploy: true
     certManager:
       deploy: true
+    kubernetesOidc:
+      deploy: true
+      namespace: default
     trivyOperator:
       deploy: true
   storage:

@@ -1,0 +1,17 @@
+{{- range $group, $clusterRoles := .Values.groupBindings }}
+{{- range $clusterRole := $clusterRoles }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: oidc-{{ $group }}-{{ $clusterRole }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ $clusterRole }}
+subjects:
+  - apiGroup: rbac.authorization.k8s.io
+    kind: Group
+    name: {{ printf "%s%s" $.Values.groupPrefix $group | quote }}
+{{- end }}
+{{- end }}
