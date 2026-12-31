@@ -180,6 +180,10 @@ products:
     harbor:
       deploy: true
       autoSync: true
+    kopiur:
+      deploy: true
+      autoSync: false
+      serverSideApply: true
     garage:
       deploy: true
       autoSync: false

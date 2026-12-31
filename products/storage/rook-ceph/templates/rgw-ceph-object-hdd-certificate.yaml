@@ -1,0 +1,13 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: rook-ceph-rgw-ceph-object-hdd
+spec:
+  secretName: rook-ceph-rgw-ceph-object-hdd-tls
+  dnsNames:
+    - rook-ceph-rgw-ceph-object-hdd.rook-ceph.svc
+    - rook-ceph-rgw-ceph-object-hdd.rook-ceph.svc.cluster.local
+  issuerRef:
+    group: cert-manager.io
+    kind: ClusterIssuer
+    name: svc-cluster-local-issuer

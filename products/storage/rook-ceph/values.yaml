@@ -640,6 +640,55 @@ rook-ceph-cluster:
         name: ceph-object-nvme-2
         reclaimPolicy: Retain
         volumeBindingMode: Immediate
+    - name: ceph-object-hdd
+      spec:
+        metadataPool:
+          # Rook also applies inline metadataPool CRUSH settings to the shared .rgw.root pool.
+          # Keep this HDD spec from changing the NVMe placement set by ceph-object-nvme-2.
+          enableCrushUpdates: false
+          enableRBDStats: true
+          deviceClass: hdd
+          replicated:
+            size: 2
+          parameters:
+            min_size: '1'
+        dataPool:
+          enableCrushUpdates: true
+          enableRBDStats: true
+          deviceClass: hdd
+          replicated:
+            size: 2
+          parameters:
+            min_size: '1'
+        allowUsersInNamespaces: ['*']
+        hosting:
+          advertiseEndpoint:
+            dnsName: rook-ceph-rgw-ceph-object-hdd.rook-ceph.svc
+            useTls: true
+            port: 443
+        gateway:
+          port: 80
+          securePort: 443
+          sslCertificateRef: rook-ceph-rgw-ceph-object-hdd-tls
+          resources:
+            requests:
+              cpu: 10m
+              memory: 200Mi
+            limits:
+              memory: 1Gi
+          instances: 2
+          opsLogSidecar:
+            resources:
+              requests:
+                cpu: 10m
+                memory: 10Mi
+              limits:
+                memory: 100Mi
+      storageClass:
+        enabled: true
+        name: ceph-object-hdd
+        reclaimPolicy: Delete
+        volumeBindingMode: Immediate
 
 extended-ceph-exporter:
   replicaCount: 2

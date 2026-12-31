@@ -1,0 +1,4 @@
+pvcNames: []
+# Read-only staging StorageClass from the kopiur product; must match the PVCs' source storage class.
+stagingStorageClassName: kopiur-ceph-file-nvme-2
+volumeSnapshotClassName: ceph-filesystem

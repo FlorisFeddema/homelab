@@ -1,0 +1,8 @@
+apiVersion: v2
+name: kopiur
+version: 1.0.0
+
+dependencies:
+  - name: kopiur
+    version: 0.11.7
+    repository: oci://ghcr.io/home-operations/charts

@@ -1,0 +1,21 @@
+# Read-only staging StorageClasses used by the kopiur-backup-* template charts.
+# Each source pool/filesystem needs its own class, named kopiur-<source storage class>.
+stagingStorageClasses:
+  rbd:
+    - pool: ceph-block-nvme-1
+    - pool: ceph-block-nvme-2
+  cephfs:
+    - fsName: ceph-file-nvme-2
+    - fsName: ceph-file-hdd
+
+kopiur:
+  features:
+    credentialProjection:
+      enabled: true
+  monitoring:
+    serviceMonitor:
+      enabled: true
+    dashboards:
+      enabled: true
+      folderAnnotation: com.grafana/dashboard-folder
+      folder: Storage
