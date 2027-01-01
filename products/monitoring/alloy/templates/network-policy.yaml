@@ -1,0 +1,81 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: alloy-ingress
+  namespace: {{ .Release.Namespace }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: alloy
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  ingress:
+    - fromEntities:
+        - host
+      toPorts:
+        - ports:
+            - port: {{ .Values.alloy.loggingIngress.talos.port | quote }}
+              protocol: TCP
+            - port: {{ .Values.alloy.alloy.listenPort | quote }}
+              protocol: TCP
+    - fromCIDR:
+        - {{ required "alloy.loggingIngress.unifi.sourceCIDR is required" .Values.alloy.loggingIngress.unifi.sourceCIDR | quote }}
+      toPorts:
+        - ports:
+            - port: {{ .Values.alloy.loggingIngress.unifi.port | quote }}
+              protocol: UDP
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: alloy
+            app.kubernetes.io/instance: {{ .Release.Name }}
+        - matchLabels:
+            io.kubernetes.pod.namespace: prometheus
+            app.kubernetes.io/name: prometheus
+      toPorts:
+        - ports:
+            - port: {{ .Values.alloy.alloy.listenPort | quote }}
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: alloy-egress
+  namespace: {{ .Release.Namespace }}
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: alloy
+      app.kubernetes.io/instance: {{ .Release.Name }}
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: {{ .Values.alloy.egress.dns.namespace }}
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: {{ .Values.alloy.egress.dns.port | quote }}
+              protocol: UDP
+            - port: {{ .Values.alloy.egress.dns.port | quote }}
+              protocol: TCP
+    - toEntities:
+        - kube-apiserver
+      toPorts:
+        - ports:
+            - port: {{ .Values.alloy.egress.kubeAPIServerPort | quote }}
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: {{ .Values.alloy.egress.loki.namespace }}
+            app.kubernetes.io/name: loki
+            app.kubernetes.io/component: distributor
+      toPorts:
+        - ports:
+            - port: {{ .Values.alloy.egress.loki.port | quote }}
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: alloy
+            app.kubernetes.io/instance: {{ .Release.Name }}
+      toPorts:
+        - ports:
+            - port: {{ .Values.alloy.alloy.listenPort | quote }}
+              protocol: TCP

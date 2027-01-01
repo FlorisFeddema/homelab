@@ -4,42 +4,12 @@ metadata:
   name: alloy-talos
 spec:
   # Talos uses this IP directly because it does not use cluster DNS.
-  clusterIP: 10.96.0.42
+  clusterIP: {{ .Values.alloy.loggingIngress.talos.clusterIP | quote }}
   internalTrafficPolicy: Local
   selector:
     app.kubernetes.io/name: alloy
     app.kubernetes.io/instance: {{ .Release.Name }}
   ports:
     - name: talos
-      port: 12346
-      targetPort: 12346
----
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: alloy-ingress
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/name: alloy
-      app.kubernetes.io/instance: {{ .Release.Name }}
-  ingress:
-    - fromEntities:
-        - host
-      toPorts:
-        - ports:
-            - port: "12346"
-              protocol: TCP
-            - port: "12345"
-              protocol: TCP
-    - fromEndpoints:
-        - matchLabels:
-            app.kubernetes.io/name: alloy
-            app.kubernetes.io/instance: {{ .Release.Name }}
-        - matchLabels:
-            io.kubernetes.pod.namespace: prometheus
-            app.kubernetes.io/name: prometheus
-      toPorts:
-        - ports:
-            - port: "12345"
-              protocol: TCP
+      port: {{ .Values.alloy.loggingIngress.talos.port }}
+      targetPort: {{ .Values.alloy.loggingIngress.talos.port }}
